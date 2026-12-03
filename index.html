@@ -126,27 +126,51 @@ footer p{font-size:15px}
 @media(max-width:860px){.wash{background:linear-gradient(180deg,rgba(238,240,243,.92),rgba(238,240,243,.78))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.reveal{opacity:1;translate:none}}
 
-.tree{margin:72px auto 0;max-width:900px;position:relative}
-.tree h3{font-size:24px;margin:0 0 6px}
-.tree .tlead{color:var(--mut);margin:0 0 28px;max-width:60ch}
-.tn{display:flex;gap:14px;align-items:center;background:#fff;border-radius:8px;padding:14px 18px;box-shadow:0 14px 30px -22px rgba(35,60,114,.5),0 1px 4px rgba(35,60,114,.07);position:relative}
-.tn img{width:60px;height:60px;border-radius:50%;object-fit:cover;flex:none}
-.tn b{display:block;font:700 15.5px/1.25 Montserrat,sans-serif;color:var(--navy)}
-.tn span{display:block;font-size:14px;color:var(--mut);line-height:1.45;margin-top:3px}
-.tn.key{box-shadow:inset 4px 0 0 var(--sky),0 14px 30px -22px rgba(35,60,114,.5),0 1px 4px rgba(35,60,114,.07)}
-.tn.root{background:var(--navy)}.tn.root b{color:#fff;font-size:17px}.tn.root span{color:#CFDBF0}
-.tn.root img{width:76px;height:76px;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
-.chain .tn+.tn{margin-top:26px}
-.chain .tn+.tn::before{content:"";position:absolute;left:36px;top:-26px;height:26px;border-left:2px solid #B9C6DB}
-.tb{list-style:none;margin:0;padding:0 0 0 36px}
-.tb>li{position:relative;padding:14px 0 0 28px}
-.tb>li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid #B9C6DB}
-.tb>li:last-child::before{bottom:auto;height:50px}
-.tb>li::after{content:"";position:absolute;left:0;top:49px;width:28px;border-top:2px solid #B9C6DB}
-.tb .tb{padding-left:36px}
-.tree .src{font-size:13.5px;color:var(--mut);margin:26px 0 0}
-.tree .src a{color:var(--navy)}
-@media(max-width:600px){.tb{padding-left:14px}.tb>li{padding-left:18px}.tb>li::after{width:18px}.tb .tb{padding-left:14px}.tn{padding:12px 14px;gap:12px}.tn img{width:48px;height:48px}.tn.root img{width:60px;height:60px}.chain .tn+.tn::before{left:14px}}
+.dyn-w{margin:72px auto 0;max-width:1180px}
+.dyn-w>h3{font-size:24px;margin:0 0 6px}
+.dyn-w>.tlead{color:var(--mut);margin:0 0 22px;max-width:62ch}
+.dyn{position:relative;overflow:clip;border-radius:18px;color:#fff;padding:22px clamp(12px,3vw,34px) 18px;background:radial-gradient(120% 70% at 50% 0%,#2A4886 0%,#1A2E59 52%,#13234A 100%)}
+.dyn .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.dyn .chips{display:flex;flex-wrap:wrap;gap:8px}
+.dyn .chip{font:600 13.5px/1 Inter,sans-serif;color:#DCE6F7;background:transparent;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:9px 15px;cursor:pointer}
+.dyn .chip[aria-pressed="true"]{background:#fff;color:var(--navy);border-color:#fff}
+.dyn .chip:focus-visible,.dn:focus-visible,.dd button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.dyn .lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#B7C7E5}
+.dyn .lg span{display:inline-flex;align-items:center;gap:8px}
+.dyn .lg svg{width:30px;height:8px}
+.rows{position:relative;margin-top:8px}
+.rows>svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.row{position:relative;display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:16px 30px;padding-top:30px;margin-top:10px}
+.row>.rl{position:absolute;left:0;top:4px;z-index:2;padding:2px 8px 2px 0;background:#1C3160;border-radius:0 6px 6px 0;font:600 12px Inter,sans-serif;color:#8EA5CE}
+.cl{display:flex;flex-direction:column;align-items:center}
+.cl>.cc{font-size:12.5px;color:#A9BADB;margin:0 0 4px}
+.cl>.ns{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.dn{all:unset;box-sizing:border-box;position:relative;z-index:1;width:98px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 3px 4px;border-radius:12px;cursor:pointer;transition:opacity .3s}
+.dn[hidden],.cl[hidden],.row[hidden]{display:none}
+.av{width:56px;height:56px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(160deg,#36589A,#22407A);box-shadow:0 0 0 2px rgba(255,255,255,.3);font:700 17px Montserrat,sans-serif;color:#E2EBF8;transition:box-shadow .3s}
+.av img{width:100%;height:100%;object-fit:cover}
+.dn.big{width:132px}.dn.big .av{width:84px;height:84px;font-size:24px}
+.dn.key .av{box-shadow:0 0 0 3px #7DB6E3,0 0 28px 6px rgba(125,182,227,.45)}
+.dn.sel .av{box-shadow:0 0 0 3px #fff,0 0 26px 7px rgba(255,255,255,.38)}
+.dn b{display:block;font:700 12.5px/1.25 Montserrat,sans-serif;margin-top:8px;text-shadow:0 0 5px #1A2E59,0 0 2px #1A2E59}
+.dn small{display:block;font:500 11.5px/1.3 Inter,sans-serif;color:#A9BBDD;margin-top:3px;text-shadow:0 0 4px #1A2E59}
+.dyn.focus .dn:not(.on){opacity:.26}
+.lk{fill:none;transition:opacity .3s}
+.lk.f,.lk.sib{stroke:#E3B562;stroke-width:2;opacity:.85}
+.lk.s{stroke:#7DB6E3;stroke-width:1.6;stroke-dasharray:4 5;opacity:.7}
+.pl{fill:#D6ECFC;transition:opacity .3s}
+.dyn.focus .lk:not(.on){opacity:.1}
+.dyn.focus .pl:not(.on){opacity:0}
+.dd{position:sticky;bottom:12px;z-index:3;margin-top:22px;padding:14px 18px;border-radius:14px;background:rgba(10,21,46,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14)}
+.dd .hint{margin:0;color:#B7C7E5;font-size:14px}
+.dd h4{font:700 16.5px/1.3 Montserrat,sans-serif;margin:0 28px 0 0}
+.dd p{margin:6px 0 0;color:#CAD7EE;font-size:14px;line-height:1.5;max-width:72ch}
+.dd .rel{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;color:#8EA5CE}
+.dd .rel button{font:500 12.5px/1 Inter,sans-serif;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 10px;cursor:pointer}
+.dd .rel .f{border-color:rgba(227,181,98,.6)}.dd .rel .s{border-color:rgba(125,182,227,.6)}
+.dd .x{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.dyn-w .src{font-size:13.5px;color:var(--mut);margin:18px 0 0}.dyn-w .src a{color:var(--navy)}
+@media(max-width:600px){.row{gap:12px 14px;padding-top:26px}.dn{width:92px}.dn.big{width:112px}.av{width:46px;height:46px;font-size:15px}.dn.big .av{width:64px;height:64px;font-size:20px}.dn b{font-size:11.5px}.dn small{font-size:10.5px}.dyn .chip{padding:8px 12px;font-size:13px}}
 
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,max-content));gap:14px clamp(14px,4vw,44px);list-style:none;margin:34px 0 0;padding:0}
 .stats b{display:block;font:800 clamp(21px,5.6vw,30px)/1 Montserrat,sans-serif;color:var(--navy);white-space:nowrap}
@@ -254,30 +278,28 @@ footer p{font-size:15px}
   <p class="lead reveal" style="margin-top:14px">Неврология, которая передаётся от учителя к ученику уже третье поколение.</p>
   <div class="gens">
     <article class="card gen tl reveal"><div class="fig"><img class="ph" src="majidov.jpg" alt="Академик Наби Маджидович Маджидов"></div><p class="yr">1965</p><h3 style="margin:0 6px 8px">Академик Наби Маджидович Маджидов</h3><p class="who">Академик Академии наук Узбекистана, основатель школы. Более 30 лет возглавлял кафедру неврологии в Ташкенте, подготовил более 50 кандидатов и докторов наук. Ввёл в неврологию термины «лептоменингит» и «хориоэпендиматит».</p></article>
-    <article class="card gen tr reveal"><div class="fig"><img class="ph" src="prof-office.jpg" alt="Профессор Мирджураев в своём кабинете"></div><p class="yr">1999</p><h3 style="margin:0 6px 8px">Профессор Эльбек Миршавкатович Мирджураев</h3><p class="who">Ученик академиков Н. М. Маджидова и А. Р. Рахимджанова. Доктор медицинских наук с 1999 года, заведует кафедрой нейрореабилитации, директор Neyrohelp. Член Всемирной и Европейской организаций по борьбе с инсультом, почётный член Бразильской академии неврологии.</p></article>
+    <article class="card gen tr reveal"><div class="fig"><img class="ph" src="prof-office.jpg" alt="Профессор Мирджураев в своём кабинете"></div><p class="yr">1999</p><h3 style="margin:0 6px 8px">Профессор Эльбек Миршавкатович Мирджураев</h3><p class="who">Ученик академика Н. М. Маджидова и А. Р. Рахимджанова. Доктор медицинских наук с 1999 года, заведует кафедрой нейрореабилитации, директор Neyrohelp. Член Всемирной и Европейской организаций по борьбе с инсультом, почётный член Бразильской академии неврологии.</p></article>
     <article class="card gen tl reveal"><div class="fig"><img class="ph" src="jakhongir.jpg" alt="Джахонгир Мирджураев на рабочем месте"></div><p class="yr">Сегодня</p><h3 style="margin:0 6px 8px">Джахонгир Эльбекович Мирджураев</h3><p class="who">Новое поколение: ассистент и докторант кафедры неврологии, которой заведует Ё. Н. Маджидова, дочь академика.</p></article>
   </div>
-  <div class="tree">
-    <h3 class="reveal">Древо школы: кто чей ученик</h3>
-    <p class="tlead reveal">Линия идёт от основателя кафедры к сегодняшним врачам клиники.</p>
-    <div class="chain">
-      <div class="tn reveal"><div><b>М. Л. Захарченко</b><span>Основал кафедру нервных болезней в Ташкенте в 1920 году и руководил ею до 1939 года.</span></div></div>
-      <div class="tn reveal"><div><b>Л. Я. Шаргородский</b><span>Заведовал кафедрой в 1940–1959 годах. Подготовил 17 кандидатов наук, среди них первых узбекских невропатологов, в том числе Н. М. Маджидова.</span></div></div>
-      <div class="tn root reveal"><img src="majidov-face.jpg" alt="Академик Наби Маджидович Маджидов"><div><b>Академик Наби Маджидович Маджидов</b><span>1928–2010. Заведовал кафедрой в 1963–1985 и 1987–1999 годах. Подготовил более 50 кандидатов и докторов наук.</span></div></div>
+  <div class="dyn-w">
+    <h3 class="reveal">Древо династии и школы</h3>
+    <p class="tlead reveal">Семья врачей и ученики академика Маджидова. Нажмите на имя, чтобы увидеть, кто с кем связан.</p>
+    <div class="dyn reveal" id="dyn">
+      <div class="bar">
+        <div class="chips" role="group" aria-label="Что показать">
+          <button class="chip" type="button" data-f="a" aria-pressed="true">Вся династия</button>
+          <button class="chip" type="button" data-f="f" aria-pressed="false">Семья</button>
+          <button class="chip" type="button" data-f="s" aria-pressed="false">Научная школа</button>
+        </div>
+        <div class="lg" aria-hidden="true">
+          <span><svg viewBox="0 0 30 8"><line x1="0" y1="4" x2="30" y2="4" stroke="#E3B562" stroke-width="2"/></svg>семья</span>
+          <span><svg viewBox="0 0 30 8"><line x1="0" y1="4" x2="30" y2="4" stroke="#7DB6E3" stroke-width="1.6" stroke-dasharray="4 5"/><circle cx="20" cy="4" r="2.6" fill="#D6ECFC"/></svg>учитель и ученик</span>
+        </div>
+      </div>
+      <div class="rows" id="rows"></div>
+      <div class="dd" id="dd" aria-live="polite"><p class="hint">Нажмите на любого врача, чтобы подсветить его учителей, учеников и семью.</p></div>
     </div>
-    <ul class="tb">
-      <li class="reveal"><div class="tn key"><img src="prof-face.jpg" alt="Профессор Эльбек Мирджураев"><div><b>Профессор Эльбек Миршавкатович Мирджураев</b><span>Ученик двух академиков: Н. М. Маджидова и А. Р. Рахимджанова. Заведует кафедрой нейрореабилитации, директор Neyrohelp.</span></div></div>
-        <ul class="tb"><li><div class="tn key"><img src="jakhongir-face.jpg" alt="Джахонгир Мирджураев"><div><b>Джахонгир Эльбекович Мирджураев</b><span>Новое поколение династии. Ассистент и докторант кафедры, которой заведует Ё. Н. Маджидова.</span></div></div></li></ul>
-      </li>
-      <li class="reveal"><div class="tn"><div><b>Профессор Ё. Н. Маджидова</b><span>Дочь академика. Заведует кафедрой неврологии Ташкентского педиатрического медицинского института, главный редактор журнала «Неврология».</span></div></div></li>
-      <li class="reveal"><div class="tn"><div><b>Профессор М. М. Асадуллаев</b><span>Руководил кафедрами неврологии в 1990–2008 годах. Подготовил 35 учеников, из них 6 докторов наук.</span></div></div>
-        <ul class="tb"><li><div class="tn"><div><b>Профессор З. Р. Ибодуллаев</b><span>Нейропсихолог, профессор Ташкентской медицинской академии.</span></div></div></li></ul>
-      </li>
-      <li class="reveal"><div class="tn"><div><b>Профессор Х. М. Халимова</b><span>Подготовила 4 докторов и 10 кандидатов наук.</span></div></div></li>
-      <li class="reveal"><div class="tn"><div><b>Профессор С. Н. Асланова</b><span>Кафедра неврологии Ташкентской медицинской академии.</span></div></div></li>
-      <li class="reveal"><div class="tn"><div><b>Профессор И. А. Киличев</b><span>Невролог, ученик академика.</span></div></div></li>
-    </ul>
-    <p class="src reveal">Источники: <a href="https://neuro.tma.uz/about-us/history" rel="noopener">история кафедры неврологии Ташкентской медицинской академии</a>, <a href="https://zamin.uz/uz/jamiyat/82116-zarifboj-ibodullaev-akademik-nabi-mazhidov-nevrologija-fani-iftihori.html" rel="noopener">интервью профессора З. Р. Ибодуллаева</a>, данные клиники. Древо дополняется.</p>
+    <p class="src reveal">Источники: <a href="https://neuro.tma.uz/about-us/history" rel="noopener">история кафедры неврологии Ташкентской медицинской академии</a>, <a href="https://tipme.uz/ru/pages/structure/faculties/surgery/departments/department_of_ophthalmology/" rel="noopener">кафедра офтальмологии ЦРПКМР</a>, <a href="http://www.endomarkaz.uz/information-for-specialists/the-educational-center/scientific-and-pedagogical-staff.php" rel="noopener">Центр эндокринологии</a>, <a href="https://zamin.uz/uz/jamiyat/82116-zarifboj-ibodullaev-akademik-nabi-mazhidov-nevrologija-fani-iftihori.html" rel="noopener">интервью профессора З. Р. Ибодуллаева</a>, данные семьи. Древо дополняется.</p>
   </div>
   <div class="legacy">
     <h3 class="reveal">Наследие академика</h3>
@@ -337,9 +359,9 @@ footer p{font-size:15px}
   <h2 class="reveal">Врачи и доска почёта</h2>
   <div class="grid">
     <article class="card tl reveal"><div class="fig"><img class="ph" src="prof-face.jpg" alt="Профессор Эльбек Мирджураев"></div><p class="role">Невролог · только взрослые · Бобура, 22</p><h3>Профессор Эльбек Миршавкатович Мирджураев</h3><p>Доктор медицинских наук, ученик академика Н. М. Маджидова. Член Всемирной и Европейской организаций по борьбе с инсультом.</p></article>
-    <article class="card tr reveal"><div class="fig"><img src="logo.png" alt=""></div><p class="role">Офтальмолог · Талибджанова, 20А</p><h3>Наргиза Миршавкатовна Норматова</h3><p>Доктор медицинских наук, доцент, более 35 лет в клинической офтальмологии.</p></article>
-    <article class="card tl reveal"><div class="fig"><img class="ph" src="guzalkhan.jpg" alt="Гузальхан Набиевна Мирджураева"></div><p class="role">Кардиолог · Талибджанова, 20А</p><h3>Гузальхан Набиевна Мирджураева</h3><p>Дочь академика Н. М. Маджидова.</p></article>
-    <article class="card tr honor reveal"><div class="fig"><img src="logo.png" alt=""></div><p class="role">Доска почёта · эндокринолог</p><h3>Нодира Миршавкатовна</h3><p>История и достижения — после подтверждения клиникой.</p></article>
+    <article class="card tr reveal"><div class="fig"><img src="logo.png" alt=""></div><p class="role">Офтальмолог · Талибджанова, 20А</p><h3>Наргиза Миршавкатовна Норматова</h3><p>Сестра профессора. Доктор медицинских наук, доцент кафедры офтальмологии, учёный секретарь Общества офтальмологов Узбекистана. Более 35 лет в офтальмологии, автор более 70 научных работ.</p></article>
+    <article class="card tl reveal"><div class="fig"><img class="ph" src="guzalkhan.jpg" alt="Гузальхан Набиевна Мирджураева"></div><p class="role">Кардиолог · Талибджанова, 20А</p><h3>Гузальхан Набиевна Мирджураева</h3><p>Доктор медицинских наук, дочь академика Н. М. Маджидова.</p></article>
+    <article class="card tr honor reveal"><div class="fig"><img src="logo.png" alt=""></div><p class="role">Доска почёта · эндокринолог</p><h3>Профессор Нодира Миршавкатовна Алиханова</h3><p>Сестра профессора. Доктор медицинских наук, заместитель директора по науке Республиканского центра эндокринологии имени академика Ё. Х. Туракулова, член Международной федерации диабета.</p></article>
   </div>
 </div></section>
 
@@ -460,6 +482,157 @@ document.getElementById('form').addEventListener('submit', e => {
   m.textContent = `${nm || 'Пациент'}, вы выбрали ${fmt(days[dSel])}, ${times[tSel]}. Это демонстрация: заявка никуда не отправлена. В рабочей версии её получит администратор и перезвонит.`;
 });
 }
+/* Древо династии: данные, отрисовка связей, подсветка, фильтры */
+(() => {
+  const dyn = document.getElementById('dyn'); if (!dyn) return;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rowsEl = document.getElementById('rows'), dd = document.getElementById('dd');
+  const ROWS = ['Истоки кафедры', 'Основатели', 'Второе поколение', 'Третье поколение'];
+  const CL = {
+    src: ['', 0], fnd: ['', 1],
+    st: ['Ученики академика', 2], d: ['Дочери академика', 2], m: ['Профессор и его сёстры', 2],
+    st3: ['Ученик ученика', 3], k: ['Дети профессора', 3]
+  };
+  // g: f — семья, s — научная школа
+  const N = [
+    { id: 'zak', c: 'src', g: 's', mono: 'МЗ', n: 'М. Л. Захарченко', s: 'основал кафедру', t: 'Основал кафедру нервных болезней в Ташкенте в 1920 году и руководил ею до 1939 года.' },
+    { id: 'sha', c: 'src', g: 's', mono: 'ЛШ', n: 'Л. Я. Шаргородский', s: 'кафедра 1940–1959', t: 'Заведовал кафедрой в 1940–1959 годах. Подготовил 17 кандидатов наук, среди них первых узбекских невропатологов, в том числе Н. М. Маджидова.' },
+    { id: 'maj', c: 'fnd', g: 'fs', big: 1, img: 'majidov-face.jpg', n: 'Академик Н. М. Маджидов', s: 'основатель школы', full: 'Академик Наби Маджидович Маджидов', t: '1928–2010. Академик Академии наук Узбекистана. Заведовал кафедрой неврологии в 1963–1985 и 1987–1999 годах, подготовил более 50 кандидатов и докторов наук.' },
+    { id: 'rah', c: 'fnd', g: 's', mono: 'АР', n: 'А. Р. Рахимджанов', s: 'учитель профессора', t: 'Второй учитель профессора Эльбека Мирджураева.' },
+    { id: 'yok', c: 'd', g: 'fs', mono: 'ЁМ', n: 'Профессор Ё. Н. Маджидова', s: 'невролог, д. м. н.', full: 'Профессор Ёкутхон Набиевна Маджидова', t: 'Дочь академика. Доктор медицинских наук, профессор, заведует кафедрой неврологии Ташкентского педиатрического медицинского института, главный редактор журнала «Неврология».' },
+    { id: 'guz', c: 'd', g: 'f', img: 'guzalkhan.jpg', n: 'Гузальхан Набиевна', s: 'кардиолог, д. м. н.', full: 'Гузальхан Набиевна Мирджураева', t: 'Дочь академика. Доктор медицинских наук, кардиолог клиники Neyrohelp.' },
+    { id: 'dil', c: 'd', g: 'f', mono: 'ДН', n: 'Дилбар Набиевна', s: 'невропатолог, д. м. н.', t: 'Дочь академика. Доктор медицинских наук, невропатолог.' },
+    { id: 'nod', c: 'm', g: 'f', mono: 'НА', n: 'Профессор Н. М. Алиханова', s: 'эндокринолог, д. м. н.', full: 'Профессор Нодира Миршавкатовна Алиханова', t: 'Сестра профессора. Доктор медицинских наук, заместитель директора по науке Республиканского центра эндокринологии имени академика Ё. Х. Туракулова.' },
+    { id: 'elb', c: 'm', g: 'fs', big: 1, key: 1, img: 'prof-face.jpg', n: 'Профессор Э. М. Мирджураев', s: 'невролог, директор клиники', full: 'Профессор Эльбек Миршавкатович Мирджураев', t: 'Ученик академика Н. М. Маджидова и А. Р. Рахимджанова. Доктор медицинских наук с 1999 года, заведует кафедрой нейрореабилитации, директор Neyrohelp.' },
+    { id: 'nar', c: 'm', g: 'f', mono: 'НН', n: 'Н. М. Норматова', s: 'офтальмолог, д. м. н.', full: 'Наргиза Миршавкатовна Норматова', t: 'Сестра профессора. Доктор медицинских наук, доцент кафедры офтальмологии, учёный секретарь Общества офтальмологов Узбекистана.' },
+    { id: 'asa', c: 'st', g: 's', mono: 'МА', n: 'Профессор М. М. Асадуллаев', s: 'невролог', t: 'Руководил кафедрами неврологии в 1990–2008 годах. Подготовил 35 учеников, из них 6 докторов наук.' },
+    { id: 'hal', c: 'st', g: 's', mono: 'ХХ', n: 'Профессор Х. М. Халимова', s: 'невролог', t: 'Подготовила 4 докторов и 10 кандидатов наук.' },
+    { id: 'asl', c: 'st', g: 's', mono: 'СА', n: 'Профессор С. Н. Асланова', s: 'невролог', t: 'Кафедра неврологии Ташкентской медицинской академии.' },
+    { id: 'kil', c: 'st', g: 's', mono: 'ИК', n: 'Профессор И. А. Киличев', s: 'невролог', t: 'Невролог, ученик академика.' },
+    { id: 'jah', c: 'k', g: 'fs', img: 'jakhongir-face.jpg', n: 'Джахонгир Мирджураев', s: 'невролог', full: 'Джахонгир Эльбекович Мирджураев', t: 'Сын профессора. Ассистент и докторант кафедры неврологии, которой заведует Ё. Н. Маджидова.' },
+    { id: 'jam', c: 'k', g: 'fs', mono: 'ДМ', n: 'Джамшид Мирджураев', s: 'невропатолог', full: 'Джамшид Эльбекович Мирджураев', t: 'Сын и ученик профессора, невропатолог.' },
+    { id: 'zil', c: 'k', g: 'f', mono: 'ЗЭ', n: 'Зилола Эльбековна', s: 'врач-косметолог', full: 'Эркинлар Зилола Эльбековна', t: 'Дочь профессора, врач-косметолог.' },
+    { id: 'ibo', c: 'st3', g: 's', mono: 'ЗИ', n: 'Профессор З. Р. Ибодуллаев', s: 'нейропсихолог', t: 'Ученик профессора Асадуллаева. Нейропсихолог, профессор Ташкентской медицинской академии.' }
+  ];
+  // [от, к, тип]: f — семья, sib — брат и сёстры, s — учитель → ученик
+  const L = [
+    ['maj', 'yok', 'f'], ['maj', 'guz', 'f'], ['maj', 'dil', 'f'], ['nod', 'elb', 'sib'], ['elb', 'nar', 'sib'],
+    ['elb', 'jah', 'f'], ['elb', 'jam', 'f'], ['elb', 'zil', 'f'],
+    ['zak', 'sha', 's'], ['sha', 'maj', 's'], ['maj', 'elb', 's'], ['rah', 'elb', 's'], ['maj', 'yok', 's'],
+    ['maj', 'asa', 's'], ['maj', 'hal', 's'], ['maj', 'asl', 's'], ['maj', 'kil', 's'], ['asa', 'ibo', 's'],
+    ['elb', 'jah', 's'], ['elb', 'jam', 's']
+  ];
+  const byId = Object.fromEntries(N.map(n => [n.id, n]));
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+  // Разметка: ряды → группы → врачи
+  rowsEl.innerHTML = ROWS.map((r, ri) => `<div class="row" data-r="${ri}"><span class="rl">${r}</span>` +
+    Object.entries(CL).filter(([, v]) => v[1] === ri).map(([k, v]) =>
+      `<div class="cl" data-c="${k}">${v[0] ? `<p class="cc">${v[0]}</p>` : ''}<div class="ns">` +
+      N.filter(n => n.c === k).map(n => `<button type="button" class="dn${n.big ? ' big' : ''}${n.key ? ' key' : ''}" data-id="${n.id}" aria-pressed="false">` +
+        `<span class="av">${n.img ? `<img src="${n.img}" alt="" loading="lazy">` : n.mono}</span><b>${n.n}</b><small>${n.s}</small></button>`).join('') +
+      `</div></div>`).join('') + `</div>`).join('');
+
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(SVGNS, 'svg'); svg.setAttribute('aria-hidden', 'true');
+  rowsEl.prepend(svg);
+  const btn = id => rowsEl.querySelector(`.dn[data-id="${id}"]`);
+  let filt = 'a', sel = null;
+
+  const visibleType = t => filt === 'a' || (filt === 'f' ? t !== 's' : t === 's');
+  function applyFilter() {
+    N.forEach(n => { btn(n.id).hidden = !(filt === 'a' || n.g.includes(filt)); });
+    rowsEl.querySelectorAll('.cl').forEach(c => { c.hidden = !c.querySelector('.dn:not([hidden])'); });
+    rowsEl.querySelectorAll('.row').forEach(r => { r.hidden = !r.querySelector('.dn:not([hidden])'); });
+    if (sel && btn(sel).hidden) select(null);
+    draw();
+  }
+
+  function draw() {
+    const box = rowsEl.getBoundingClientRect();
+    svg.setAttribute('width', box.width); svg.setAttribute('height', box.height);
+    let out = '', pulses = '', i = 0;
+    const W = box.width, lanes = { L: [], R: [] };
+    const avs = N.filter(n => !btn(n.id).hidden).map(n => { const r = btn(n.id).querySelector('.av').getBoundingClientRect(); return { id: n.id, t: r.top - box.top, b: r.bottom - box.top, l: r.left - box.left, r: r.right - box.left }; });
+    L.forEach(([a, b, t], li) => {
+      if (!visibleType(t)) return;
+      const A = btn(a), B = btn(b); if (A.hidden || B.hidden) return;
+      const ra = A.querySelector('.av').getBoundingClientRect(), rb = B.querySelector('.av').getBoundingClientRect();
+      const ax = ra.left + ra.width / 2 - box.left, ay = ra.top + ra.height / 2 - box.top;
+      const bx = rb.left + rb.width / 2 - box.left, by = rb.top + rb.height / 2 - box.top;
+      const dual = L.some(([x, y, u]) => x === a && y === b && u !== t && visibleType(u));
+      const off = dual ? (t === 's' ? 7 : -7) : 0;
+      let d;
+      if (Math.abs(by - ay) < 12) { // в одном ряду
+        const [l, r, lr, rr] = ax < bx ? [ax, bx, ra, rb] : [bx, ax, rb, ra];
+        const x1 = l + lr.width / 2 + 2, x2 = r - rr.width / 2 - 2;
+        d = t === 'sib' ? `M${x1} ${ay}L${x2} ${by}` : `M${x1} ${ay}C${x1 + 24} ${ay} ${x2 - 24} ${by} ${x2} ${by}`;
+        if (t !== 'sib' && ax > bx) d = `M${x2} ${by}C${x2 - 24} ${by} ${x1 + 24} ${ay} ${x1} ${ay}`;
+      } else {
+        const x1 = ax + off, y1 = A.getBoundingClientRect().bottom - box.top - 2;
+        const x2 = bx + off, y2 = rb.top - box.top - 3, m = (y2 - y1) * .55;
+        const lo = Math.min(x1, x2) - 30, hi = Math.max(x1, x2) + 30;
+        const blocked = avs.some(v => v.id !== a && v.id !== b && v.t > y1 && v.b < y2 && v.r > lo && v.l < hi);
+        if (blocked) { // в обход по краю, чтобы линия не шла через других врачей
+          const side = (x1 + x2) / 2 < W / 2 ? 'L' : 'R', ln = lanes[side];
+          if (!ln.includes(a)) ln.push(a);
+          const k = ln.indexOf(a), ex = (side === 'L' ? 3 + k * 6 : W - 3 - k * 6) + off / 2;
+          d = `M${x1} ${y1}C${x1} ${y1 + 26} ${ex} ${y1 + 14} ${ex} ${y1 + 46}L${ex} ${y2 - 46}C${ex} ${y2 - 14} ${x2} ${y2 - 26} ${x2} ${y2}`;
+        } else d = `M${x1} ${y1}C${x1} ${y1 + m} ${x2} ${y2 - m} ${x2} ${y2}`;
+      }
+      out += `<path id="lk${li}" class="lk ${t}" data-a="${a}" data-b="${b}" d="${d}"/>`;
+      if (t === 's' && !RM) pulses += `<circle class="pl" r="2.6" data-a="${a}" data-b="${b}"><animateMotion dur="3.4s" begin="-${(i++ * .61) % 3.4}s" repeatCount="indefinite"><mpath href="#lk${li}"/></animateMotion></circle>`;
+    });
+    svg.innerHTML = out + pulses;
+    mark();
+  }
+
+  function mark() {
+    dyn.classList.toggle('focus', !!sel);
+    const on = new Set(sel ? [sel] : []);
+    if (sel) L.forEach(([a, b, t]) => { if (visibleType(t) && (a === sel || b === sel)) { on.add(a); on.add(b); } });
+    N.forEach(n => { const e = btn(n.id); e.classList.toggle('on', on.has(n.id)); e.classList.toggle('sel', n.id === sel); e.setAttribute('aria-pressed', n.id === sel); });
+    svg.querySelectorAll('[data-a]').forEach(p => p.classList.toggle('on', !!sel && (p.dataset.a === sel || p.dataset.b === sel)));
+  }
+
+  function rel(id) {
+    const fam = new Set(), te = [], stu = [];
+    L.forEach(([a, b, t]) => {
+      if (t !== 's' && (a === id || b === id)) fam.add(a === id ? b : a);
+      if (t === 's' && b === id) te.push(a);
+      if (t === 's' && a === id) stu.push(b);
+    });
+    const chips = (lbl, arr, cls) => arr.length ? `<span>${lbl}:</span>` + arr.map(x => `<button type="button" class="${cls}" data-go="${x}">${byId[x].n}</button>`).join('') : '';
+    return chips('Семья', [...fam], 'f') + chips(te.length > 1 ? 'Учителя' : 'Учитель', te, 's') + chips('Ученики', stu, 's');
+  }
+
+  function select(id) {
+    sel = id;
+    if (!id) dd.innerHTML = '<p class="hint">Нажмите на любого врача, чтобы подсветить его учителей, учеников и семью.</p>';
+    else {
+      const n = byId[id];
+      dd.innerHTML = `<button class="x" type="button" aria-label="Закрыть">×</button><h4>${esc(n.full || n.n)}</h4><p>${esc(n.t)}</p><div class="rel">${rel(id)}</div>`;
+    }
+    mark();
+  }
+
+  rowsEl.addEventListener('click', e => { const b = e.target.closest('.dn'); if (b) select(sel === b.dataset.id ? null : b.dataset.id); });
+  dd.addEventListener('click', e => {
+    if (e.target.closest('.x')) select(null);
+    const g = e.target.closest('[data-go]'); if (g) { const id = g.dataset.go; if (btn(id).hidden) { filt = 'a'; syncChips(); applyFilter(); } select(id); btn(id).focus({ preventScroll: true }); }
+  });
+  const chipsEl = dyn.querySelectorAll('.chip');
+  const syncChips = () => chipsEl.forEach(c => c.setAttribute('aria-pressed', c.dataset.f === filt));
+  chipsEl.forEach(c => c.addEventListener('click', () => { filt = c.dataset.f; syncChips(); applyFilter(); }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && sel) select(null); });
+
+  let t; const redraw = () => { clearTimeout(t); t = setTimeout(draw, 60); };
+  new ResizeObserver(redraw).observe(rowsEl);
+  rowsEl.querySelectorAll('img').forEach(im => im.addEventListener('load', redraw));
+  document.fonts && document.fonts.ready.then(draw);
+  new IntersectionObserver(es => { if (svg.pauseAnimations) es[0].isIntersecting ? svg.unpauseAnimations() : svg.pauseAnimations(); }).observe(dyn);
+  applyFilter();
+})();
 </script>
 </body>
 </html>
