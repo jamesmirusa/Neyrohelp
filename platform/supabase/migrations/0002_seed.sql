@@ -12,7 +12,7 @@ select v.n, v.t, v.s, l.id, v.a from (values
 
 insert into public.healthcare_service(code, name, category, location_id, price_uzs, duration_min)
 select v.c, v.n, v.k, l.id, v.p, v.d from (values
-  ('consult-prof', 'Консультация профессора', 'consultation', 'babura22', null::int, 30),
+  ('consult-prof', 'Консультация профессора', 'consultation', 'babura22', 500000, 30),
   ('eeg', 'ЭЭГ', 'diagnostic', 'babura22', 350000, 40),
   ('echo-es', 'Эхо-ЭС', 'diagnostic', 'babura22', 150000, 20),
   ('doppler', 'Допплерография сосудов головы и шеи', 'diagnostic', 'babura22', 400000, 30),

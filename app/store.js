@@ -7,7 +7,7 @@ const LIVE = !!(C.supabaseUrl && C.supabaseAnonKey);
 const DAY = 864e5;
 
 // ── Демо-данные ────────────────────────────────────────────────────────────
-const KEY = 'nh_demo_v1';
+const KEY = 'nh_demo_v2';
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
 const iso = d => new Date(d).toISOString();
 // время в Ташкенте (UTC+5, без перехода на летнее время)
@@ -25,7 +25,7 @@ function seed() {
       { id: 'pr-guz', full_name: 'Гузальхан Набиевна Мирджураева', title: 'д. м. н.', specialty: 'Кардиолог', location_id: L2 },
       { id: 'pr-nar', full_name: 'Наргиза Миршавкатовна Норматова', title: 'д. м. н., доцент', specialty: 'Офтальмолог', location_id: L2 }],
     healthcare_service: [
-      ['consult-prof', 'Консультация профессора', 'consultation', null], ['eeg', 'ЭЭГ', 'diagnostic', 350000],
+      ['consult-prof', 'Консультация профессора', 'consultation', 500000], ['eeg', 'ЭЭГ', 'diagnostic', 350000],
       ['echo-es', 'Эхо-ЭС', 'diagnostic', 150000], ['doppler', 'Допплерография сосудов головы и шеи', 'diagnostic', 400000],
       ['physio', 'Физиотерапия, сеанс', 'therapy', 80000], ['ward-std', 'Палата «Стандарт», сутки', 'inpatient', 650000],
       ['ward-comfort', 'Палата «Комфорт», сутки', 'inpatient', 900000], ['ward-lux', 'Палата «Люкс», сутки', 'inpatient', 1400000],

@@ -5,5 +5,7 @@ window.NH_CONFIG = {
   google: false,            // true после настройки входа через Google в Supabase
   telegramBot: '',          // имя бота без @, например NeyrohelpBot
   paymeMerchantId: '',      // ID кассы Payme
-  clickServiceId: '', clickMerchantId: ''
+  clickServiceId: '', clickMerchantId: '',
+  voice: 'elevenlabs',      // 'gemini' — после настройки функции gemini-live-token и ключа Google
+  elevenlabsAgentId: 'agent_5501m8xxbe1deyt96g2x5wkk31q5'
 };

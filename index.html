@@ -126,7 +126,7 @@ footer p{font-size:15px}
 @media(max-width:860px){.wash{background:linear-gradient(180deg,rgba(238,240,243,.92),rgba(238,240,243,.78))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.reveal{opacity:1;translate:none}}
 
-.dyn-w{margin:72px auto 0;max-width:1180px}
+.dyn-w{width:min(1280px,calc(100vw - 32px));margin:72px 0 0 calc(50% - min(640px,calc(50vw - 16px)))}
 .dyn-w>h3{font-size:24px;margin:0 0 6px}
 .dyn-w>.tlead{color:var(--mut);margin:0 0 22px;max-width:62ch}
 .dyn{position:relative;overflow:clip;border-radius:18px;color:#fff;padding:22px clamp(12px,3vw,34px) 18px;background:radial-gradient(120% 70% at 50% 0%,#2A4886 0%,#1A2E59 52%,#13234A 100%)}
@@ -140,23 +140,23 @@ footer p{font-size:15px}
 .dyn .lg svg{width:30px;height:8px}
 .rows{position:relative;margin-top:8px}
 .rows>svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
-.row{position:relative;display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:16px 30px;padding-top:30px;margin-top:10px}
+.row{position:relative;display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:16px 24px;padding-top:30px;margin-top:10px}
 .row>.rl{position:absolute;left:0;top:4px;z-index:2;padding:2px 8px 2px 0;background:#1C3160;border-radius:0 6px 6px 0;font:600 12px Inter,sans-serif;color:#8EA5CE}
 .cl{display:flex;flex-direction:column;align-items:center}
 .cl>.cc{font-size:12.5px;color:#A9BADB;margin:0 0 4px}
 .cl>.ns{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
-.dn{all:unset;box-sizing:border-box;position:relative;z-index:1;width:98px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 3px 4px;border-radius:12px;cursor:pointer;transition:opacity .3s}
+.dn{all:unset;box-sizing:border-box;position:relative;z-index:1;width:86px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 3px 4px;border-radius:12px;cursor:pointer;transition:opacity .3s}
 .dn[hidden],.cl[hidden],.row[hidden]{display:none}
 .av{width:56px;height:56px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(160deg,#36589A,#22407A);box-shadow:0 0 0 2px rgba(255,255,255,.3);font:700 17px Montserrat,sans-serif;color:#E2EBF8;transition:box-shadow .3s}
 .av img{width:100%;height:100%;object-fit:cover}
-.dn.big{width:132px}.dn.big .av{width:84px;height:84px;font-size:24px}
+.dn.big{width:120px}.dn.big .av{width:84px;height:84px;font-size:24px}
 .dn.key .av{box-shadow:0 0 0 3px #7DB6E3,0 0 28px 6px rgba(125,182,227,.45)}
 .dn.sel .av{box-shadow:0 0 0 3px #fff,0 0 26px 7px rgba(255,255,255,.38)}
-.dn b{display:block;font:700 12.5px/1.25 Montserrat,sans-serif;margin-top:8px;text-shadow:0 0 5px #1A2E59,0 0 2px #1A2E59}
+.dn b{display:block;font:700 12px/1.25 Montserrat,sans-serif;margin-top:8px;text-shadow:0 0 5px #1A2E59,0 0 2px #1A2E59}
 .dn small{display:block;font:500 11.5px/1.3 Inter,sans-serif;color:#A9BBDD;margin-top:3px;text-shadow:0 0 4px #1A2E59}
 .dyn.focus .dn:not(.on){opacity:.26}
 .lk{fill:none;transition:opacity .3s}
-.lk.f,.lk.sib{stroke:#E3B562;stroke-width:2;opacity:.85}
+.lk.f,.lk.sib{stroke:#E3B562;stroke-width:2;opacity:.85}.lk.sp{stroke:#E3B562;stroke-width:1.6;opacity:.95}
 .lk.s{stroke:#7DB6E3;stroke-width:1.6;stroke-dasharray:4 5;opacity:.7}
 .pl{fill:#D6ECFC;transition:opacity .3s}
 .dyn.focus .lk:not(.on){opacity:.1}
@@ -189,6 +189,13 @@ footer p{font-size:15px}
 .books li span{color:var(--mut)}
 .legacy .src{font-size:13.5px;color:var(--mut);margin:22px 0 0}.legacy .src a{color:var(--navy)}
 
+.ph{font-size:24px;margin:64px 0 0}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:24px;margin-top:22px}
+.prices .card{padding:24px 26px}.prices h4{font:800 17px/1.2 Montserrat,sans-serif;color:var(--navy);text-transform:uppercase;margin:0}
+.prices .where{color:var(--mut);font-size:14.5px;margin:4px 0 10px}
+.pl{list-style:none;margin:0;padding:0}.pl li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:11px 0;border-top:1px solid var(--line)}.pl span{flex:1 1 150px;min-width:0}
+.pl li:first-child{border-top:0}.pl b{font:700 15.5px Montserrat,sans-serif;color:var(--navy);white-space:nowrap}
+.pnote{color:var(--mut);font-size:14.5px;margin:16px 0 0;max-width:70ch}
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:28px;margin-top:44px}
 .svc .card{padding:28px}
 .svc .num{font:800 46px/1 Montserrat,sans-serif;color:var(--sky)}
@@ -270,6 +277,12 @@ footer p{font-size:15px}
     <article class="card tr reveal"><div class="num">02</div><h3>Курс терапии</h3><p>Курс подбирает врач под диагноз и состояние. Его можно пройти амбулаторно или в стационаре.</p><ul><li>Физиотерапия</li><li>Гирудотерапия</li><li>Роботизированная тренировка ходьбы R-GAIT</li></ul><span class="where">Талибджанова, 20А</span></article>
     <article class="card tl reveal"><div class="num">03</div><h3>Стационар на 5–10 дней</h3><p>Лечение по методикам профессора в комфортных палатах, с ежедневным наблюдением врачей.</p><ul><li>После инсульта и травм</li><li>При болезни Паркинсона</li><li>При боли в спине и грыжах</li></ul><span class="where">Талибджанова, 20А</span></article>
   </div>
+  <h3 class="ph reveal">Цены</h3>
+  <div class="prices">
+    <div class="card reveal"><h4>Приём и обследования</h4><p class="where">ул. Бобура, 22</p><ul class="pl"><li><span>Консультация профессора</span><b>от 500 000 сум</b></li><li><span>ЭЭГ</span><b>от 350 000 сум</b></li><li><span>Эхо-ЭС</span><b>от 150 000 сум</b></li><li><span>Допплерография сосудов головы и шеи</span><b>от 400 000 сум</b></li></ul></div>
+    <div class="card reveal"><h4>Лечение и стационар</h4><p class="where">ул. М. Талибджанова, 20А</p><ul class="pl"><li><span>Физиотерапия, сеанс</span><b>от 80 000 сум</b></li><li><span>Палата «Стандарт», сутки</span><b>от 650 000 сум</b></li><li><span>Палата «Комфорт», сутки</span><b>от 900 000 сум</b></li><li><span>Палата «Люкс», сутки</span><b>от 1 400 000 сум</b></li><li><span>Восстановление после инсульта, 10 дней</span><b>от 8 000 000 сум</b></li></ul></div>
+  </div>
+  <p class="pnote reveal">Цены ориентировочные. Точную стоимость назовёт администратор, когда подтвердит запись. Оплата наличными или картой в клинике.</p>
 </div></section>
 
 <section class="band school" id="school"><video class="vid" data-src="https://d8j0ntlcm91z4.cloudfront.net/user_3MPYsBxy35g98A9KfyZ7EZi1O4K/hf_20261203_104118_0bf25285-7cfa-42c2-ab3b-e0a7cddaa5c1.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><div class="wrap">
@@ -279,7 +292,7 @@ footer p{font-size:15px}
   <div class="gens">
     <article class="card gen tl reveal"><div class="fig"><img class="ph" src="majidov.jpg" alt="Академик Наби Маджидович Маджидов"></div><p class="yr">1965</p><h3 style="margin:0 6px 8px">Академик Наби Маджидович Маджидов</h3><p class="who">Академик Академии наук Узбекистана, основатель школы. Более 30 лет возглавлял кафедру неврологии в Ташкенте, подготовил более 50 кандидатов и докторов наук. Ввёл в неврологию термины «лептоменингит» и «хориоэпендиматит».</p></article>
     <article class="card gen tr reveal"><div class="fig"><img class="ph" src="prof-office.jpg" alt="Профессор Мирджураев в своём кабинете"></div><p class="yr">1999</p><h3 style="margin:0 6px 8px">Профессор Эльбек Миршавкатович Мирджураев</h3><p class="who">Ученик академика Н. М. Маджидова и А. Р. Рахимджанова. Доктор медицинских наук с 1999 года, заведует кафедрой нейрореабилитации, директор Neyrohelp. Член Всемирной и Европейской организаций по борьбе с инсультом, почётный член Бразильской академии неврологии.</p></article>
-    <article class="card gen tl reveal"><div class="fig"><img class="ph" src="jakhongir.jpg" alt="Джахонгир Мирджураев на рабочем месте"></div><p class="yr">Сегодня</p><h3 style="margin:0 6px 8px">Джахонгир Эльбекович Мирджураев</h3><p class="who">Новое поколение: ассистент и докторант кафедры неврологии, которой заведует Ё. Н. Маджидова, дочь академика.</p></article>
+    <article class="card gen tl reveal"><div class="fig"><img class="ph" src="jakhongir.jpg" alt="Джахонгир Мирджураев на рабочем месте"></div><p class="yr">Сегодня</p><h3 style="margin:0 6px 8px">Джахонгир Эльбекович Мирджураев</h3><p class="who">Внук академика и сын профессора. Ассистент и докторант кафедры неврологии, которой заведует его тётя, профессор Ё. Н. Маджидова.</p></article>
   </div>
   <div class="dyn-w">
     <h3 class="reveal">Древо династии и школы</h3>
@@ -360,7 +373,7 @@ footer p{font-size:15px}
   <div class="grid">
     <article class="card tl reveal"><div class="fig"><img class="ph" src="prof-face.jpg" alt="Профессор Эльбек Мирджураев"></div><p class="role">Невролог · только взрослые · Бобура, 22</p><h3>Профессор Эльбек Миршавкатович Мирджураев</h3><p>Доктор медицинских наук, ученик академика Н. М. Маджидова. Член Всемирной и Европейской организаций по борьбе с инсультом.</p></article>
     <article class="card tr reveal"><div class="fig"><img src="logo.png" alt=""></div><p class="role">Офтальмолог · Талибджанова, 20А</p><h3>Наргиза Миршавкатовна Норматова</h3><p>Сестра профессора. Доктор медицинских наук, доцент кафедры офтальмологии, учёный секретарь Общества офтальмологов Узбекистана. Более 35 лет в офтальмологии, автор более 70 научных работ.</p></article>
-    <article class="card tl reveal"><div class="fig"><img class="ph" src="guzalkhan.jpg" alt="Гузальхан Набиевна Мирджураева"></div><p class="role">Кардиолог · Талибджанова, 20А</p><h3>Гузальхан Набиевна Мирджураева</h3><p>Доктор медицинских наук, дочь академика Н. М. Маджидова.</p></article>
+    <article class="card tl reveal"><div class="fig"><img class="ph" src="guzalkhan.jpg" alt="Гузальхан Набиевна Мирджураева"></div><p class="role">Кардиолог · Талибджанова, 20А</p><h3>Гузальхан Набиевна Мирджураева</h3><p>Доктор медицинских наук, дочь академика Н. М. Маджидова и супруга профессора Мирджураева.</p></article>
     <article class="card tr honor reveal"><div class="fig"><img src="logo.png" alt=""></div><p class="role">Доска почёта · эндокринолог</p><h3>Профессор Нодира Миршавкатовна Алиханова</h3><p>Сестра профессора. Доктор медицинских наук, заместитель директора по науке Республиканского центра эндокринологии имени академика Ё. Х. Туракулова, член Международной федерации диабета.</p></article>
   </div>
 </div></section>
@@ -368,7 +381,7 @@ footer p{font-size:15px}
 <footer class="band"><div class="wrap">
   <div class="cols">
     <div><a class="brand" href="#top"><img src="logo.png" alt="" style="filter:brightness(0) invert(1)"><span><b style="color:#fff">NEYROHELP</b><small style="color:#AFC0DD">Tibbiyot markazi</small></span></a></div>
-    <div><h3>Запись</h3><p><a href="tel:+998954755959">+998 95 475 59 59</a></p><p><a href="https://t.me/Neyr0help">Telegram: @Neyr0help</a></p></div>
+    <div><h3>Запись</h3><p><a href="tel:+998954755959">+998 95 475 59 59</a></p><p><a href="tel:+998909035959">+998 90 903 59 59</a></p><p><a href="https://t.me/Neyr0help">Telegram: @Neyr0help</a></p></div>
     <div><h3>Консультации</h3><p>Ташкент, Яккасарайский район, ул. Бобура, 22</p></div>
     <div><h3>Стационар</h3><p>Ташкент, Яккасарайский район, ул. М. Талибджанова, 20А</p></div>
   </div>
@@ -481,24 +494,27 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     { id: 'maj', c: 'fnd', g: 'fs', big: 1, img: 'majidov-face.jpg', n: 'Академик Н. М. Маджидов', s: 'основатель школы', full: 'Академик Наби Маджидович Маджидов', t: '1928–2010. Академик Академии наук Узбекистана. Заведовал кафедрой неврологии в 1963–1985 и 1987–1999 годах, подготовил более 50 кандидатов и докторов наук.' },
     { id: 'rah', c: 'fnd', g: 's', mono: 'АР', n: 'А. Р. Рахимджанов', s: 'учитель профессора', t: 'Второй учитель профессора Эльбека Мирджураева.' },
     { id: 'yok', c: 'd', g: 'fs', mono: 'ЁМ', n: 'Профессор Ё. Н. Маджидова', s: 'невролог, д. м. н.', full: 'Профессор Ёкутхон Набиевна Маджидова', t: 'Дочь академика. Доктор медицинских наук, профессор, заведует кафедрой неврологии Ташкентского педиатрического медицинского института, главный редактор журнала «Неврология».' },
-    { id: 'guz', c: 'd', g: 'f', img: 'guzalkhan.jpg', n: 'Гузальхан Набиевна', s: 'кардиолог, д. м. н.', full: 'Гузальхан Набиевна Мирджураева', t: 'Дочь академика. Доктор медицинских наук, кардиолог клиники Neyrohelp.' },
-    { id: 'dil', c: 'd', g: 'f', mono: 'ДН', n: 'Дилбар Набиевна', s: 'невропатолог, д. м. н.', t: 'Дочь академика. Доктор медицинских наук, невропатолог.' },
-    { id: 'nod', c: 'm', g: 'f', mono: 'НА', n: 'Профессор Н. М. Алиханова', s: 'эндокринолог, д. м. н.', full: 'Профессор Нодира Миршавкатовна Алиханова', t: 'Сестра профессора. Доктор медицинских наук, заместитель директора по науке Республиканского центра эндокринологии имени академика Ё. Х. Туракулова.' },
-    { id: 'elb', c: 'm', g: 'fs', big: 1, key: 1, img: 'prof-face.jpg', n: 'Профессор Э. М. Мирджураев', s: 'невролог, директор клиники', full: 'Профессор Эльбек Миршавкатович Мирджураев', t: 'Ученик академика Н. М. Маджидова и А. Р. Рахимджанова. Доктор медицинских наук с 1999 года, заведует кафедрой нейрореабилитации, директор Neyrohelp.' },
-    { id: 'nar', c: 'm', g: 'f', mono: 'НН', n: 'Н. М. Норматова', s: 'офтальмолог, д. м. н.', full: 'Наргиза Миршавкатовна Норматова', t: 'Сестра профессора. Доктор медицинских наук, доцент кафедры офтальмологии, учёный секретарь Общества офтальмологов Узбекистана.' },
+    { id: 'dil', c: 'd', g: 'f', mono: 'ДХ', n: 'Дилбар Набиевна Хидоятова', s: 'невропатолог, д. м. н.', full: 'Дилбар Набиевна Хидоятова', t: 'Дочь академика. Доктор медицинских наук, невропатолог высшей категории, более 30 лет в профессии.' },
+    { id: 'oyn', c: 'd', g: 'f', mono: 'ОН', n: 'Ойниса Набиевна', s: 'врач', t: 'Дочь академика. Окончила Ташкентский медицинский институт, врач.' },
+    { id: 'ran', c: 'd', g: 'f', mono: 'РН', n: 'Рано Набиевна', s: 'врач', t: 'Дочь академика. Окончила Ташкентский медицинский институт, врач.' },
+    { id: 'guz', c: 'd', g: 'f', fem: 1, img: 'guzalkhan.jpg', n: 'Гузальхан Набиевна', s: 'кардиолог, д. м. н.', full: 'Гузальхан Набиевна Мирджураева', t: 'Дочь академика и супруга профессора Мирджураева. Доктор медицинских наук, кардиолог клиники Neyrohelp.' },
+    { id: 'elb', c: 'm', g: 'fs', big: 1, key: 1, img: 'prof-face.jpg', n: 'Профессор Э. М. Мирджураев', s: 'невролог, директор клиники', full: 'Профессор Эльбек Миршавкатович Мирджураев', t: 'Ученик академика Н. М. Маджидова и А. Р. Рахимджанова, его зять. Доктор медицинских наук с 1999 года, заведует кафедрой нейрореабилитации, директор Neyrohelp.' },
+    { id: 'nod', c: 'm', g: 'f', fem: 1, mono: 'НА', n: 'Профессор Н. М. Алиханова', s: 'эндокринолог, д. м. н.', full: 'Профессор Нодира Миршавкатовна Алиханова', t: 'Сестра профессора. Доктор медицинских наук, заместитель директора по науке Республиканского центра эндокринологии имени академика Ё. Х. Туракулова.' },
+    { id: 'nar', c: 'm', g: 'f', fem: 1, mono: 'НН', n: 'Н. М. Норматова', s: 'офтальмолог, д. м. н.', full: 'Наргиза Миршавкатовна Норматова', t: 'Сестра профессора. Доктор медицинских наук, доцент кафедры офтальмологии, учёный секретарь Общества офтальмологов Узбекистана.' },
     { id: 'asa', c: 'st', g: 's', mono: 'МА', n: 'Профессор М. М. Асадуллаев', s: 'невролог', t: 'Руководил кафедрами неврологии в 1990–2008 годах. Подготовил 35 учеников, из них 6 докторов наук.' },
     { id: 'hal', c: 'st', g: 's', mono: 'ХХ', n: 'Профессор Х. М. Халимова', s: 'невролог', t: 'Подготовила 4 докторов и 10 кандидатов наук.' },
     { id: 'asl', c: 'st', g: 's', mono: 'СА', n: 'Профессор С. Н. Асланова', s: 'невролог', t: 'Кафедра неврологии Ташкентской медицинской академии.' },
     { id: 'kil', c: 'st', g: 's', mono: 'ИК', n: 'Профессор И. А. Киличев', s: 'невролог', t: 'Невролог, ученик академика.' },
-    { id: 'jah', c: 'k', g: 'fs', img: 'jakhongir-face.jpg', n: 'Джахонгир Мирджураев', s: 'невролог', full: 'Джахонгир Эльбекович Мирджураев', t: 'Сын профессора. Ассистент и докторант кафедры неврологии, которой заведует Ё. Н. Маджидова.' },
-    { id: 'jam', c: 'k', g: 'fs', mono: 'ДМ', n: 'Джамшид Мирджураев', s: 'невропатолог', full: 'Джамшид Эльбекович Мирджураев', t: 'Сын и ученик профессора, невропатолог.' },
-    { id: 'zil', c: 'k', g: 'f', mono: 'ЗЭ', n: 'Зилола Эльбековна', s: 'врач-косметолог', full: 'Эркинлар Зилола Эльбековна', t: 'Дочь профессора, врач-косметолог.' },
+    { id: 'jah', c: 'k', g: 'fs', img: 'jakhongir-face.jpg', n: 'Джахонгир Мирджураев', s: 'невролог', full: 'Джахонгир Эльбекович Мирджураев', t: 'Внук академика, сын профессора и Гузальхан Набиевны. Ассистент и докторант кафедры неврологии, которой заведует его тётя, профессор Ё. Н. Маджидова.' },
+    { id: 'jam', c: 'k', g: 'fs', mono: 'ДМ', n: 'Джамшид Мирджураев', s: 'невропатолог', full: 'Джамшид Эльбекович Мирджураев', t: 'Внук академика, сын и ученик профессора, невропатолог.' },
+    { id: 'zil', c: 'k', g: 'f', fem: 1, mono: 'ЗЭ', n: 'Зилола Эльбековна', s: 'врач-косметолог', full: 'Эркинлар Зилола Эльбековна', t: 'Внучка академика, дочь профессора и Гузальхан Набиевны, врач-косметолог.' },
     { id: 'ibo', c: 'st3', g: 's', mono: 'ЗИ', n: 'Профессор З. Р. Ибодуллаев', s: 'нейропсихолог', t: 'Ученик профессора Асадуллаева. Нейропсихолог, профессор Ташкентской медицинской академии.' }
   ];
-  // [от, к, тип]: f — семья, sib — брат и сёстры, s — учитель → ученик
+  // [от, к, тип]: f — родители и дети, sp — супруги, sib — брат и сёстры, s — учитель → ученик
   const L = [
-    ['maj', 'yok', 'f'], ['maj', 'guz', 'f'], ['maj', 'dil', 'f'], ['nod', 'elb', 'sib'], ['elb', 'nar', 'sib'],
-    ['elb', 'jah', 'f'], ['elb', 'jam', 'f'], ['elb', 'zil', 'f'],
+    ['maj', 'yok', 'f'], ['maj', 'dil', 'f'], ['maj', 'oyn', 'f'], ['maj', 'ran', 'f'], ['maj', 'guz', 'f'],
+    ['guz', 'elb', 'sp'], ['elb', 'nod', 'sib'], ['nod', 'nar', 'sib'],
+    ['elb', 'jah', 'f'], ['elb', 'jam', 'f'], ['elb', 'zil', 'f'], ['guz', 'jah', 'f'], ['guz', 'jam', 'f'], ['guz', 'zil', 'f'],
     ['zak', 'sha', 's'], ['sha', 'maj', 's'], ['maj', 'elb', 's'], ['rah', 'elb', 's'], ['maj', 'yok', 's'],
     ['maj', 'asa', 's'], ['maj', 'hal', 's'], ['maj', 'asl', 's'], ['maj', 'kil', 's'], ['asa', 'ibo', 's'],
     ['elb', 'jah', 's'], ['elb', 'jam', 's']
@@ -547,8 +563,8 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
       if (Math.abs(by - ay) < 12) { // в одном ряду
         const [l, r, lr, rr] = ax < bx ? [ax, bx, ra, rb] : [bx, ax, rb, ra];
         const x1 = l + lr.width / 2 + 2, x2 = r - rr.width / 2 - 2;
-        d = t === 'sib' ? `M${x1} ${ay}L${x2} ${by}` : `M${x1} ${ay}C${x1 + 24} ${ay} ${x2 - 24} ${by} ${x2} ${by}`;
-        if (t !== 'sib' && ax > bx) d = `M${x2} ${by}C${x2 - 24} ${by} ${x1 + 24} ${ay} ${x1} ${ay}`;
+        d = t === 'sib' ? `M${x1} ${ay}L${x2} ${by}` : t === 'sp' ? `M${x1} ${ay - 2.5}L${x2} ${by - 2.5}M${x1} ${ay + 2.5}L${x2} ${by + 2.5}` : `M${x1} ${ay}C${x1 + 24} ${ay} ${x2 - 24} ${by} ${x2} ${by}`;
+        if (t !== 'sib' && t !== 'sp' && ax > bx) d = `M${x2} ${by}C${x2 - 24} ${by} ${x1 + 24} ${ay} ${x1} ${ay}`;
       } else {
         const x1 = ax + off, y1 = A.getBoundingClientRect().bottom - box.top - 2;
         const x2 = bx + off, y2 = rb.top - box.top - 3, m = (y2 - y1) * .55;
@@ -577,14 +593,15 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   }
 
   function rel(id) {
-    const fam = new Set(), te = [], stu = [];
+    const fam = new Set(), te = [], stu = [], sp = [];
     L.forEach(([a, b, t]) => {
-      if (t !== 's' && (a === id || b === id)) fam.add(a === id ? b : a);
+      if (t === 'sp' && (a === id || b === id)) sp.push(a === id ? b : a);
+      else if (t !== 's' && (a === id || b === id)) fam.add(a === id ? b : a);
       if (t === 's' && b === id) te.push(a);
       if (t === 's' && a === id) stu.push(b);
     });
     const chips = (lbl, arr, cls) => arr.length ? `<span>${lbl}:</span>` + arr.map(x => `<button type="button" class="${cls}" data-go="${x}">${byId[x].n}</button>`).join('') : '';
-    return chips('Семья', [...fam], 'f') + chips(te.length > 1 ? 'Учителя' : 'Учитель', te, 's') + chips('Ученики', stu, 's');
+    return chips(byId[sp[0]]?.fem ? 'Супруга' : 'Супруг', sp, 'f') + chips('Семья', [...fam], 'f') + chips(te.length > 1 ? 'Учителя' : 'Учитель', te, 's') + chips('Ученики', stu, 's');
   }
 
   function select(id) {
