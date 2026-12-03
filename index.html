@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Neyrohelp — неврологический центр</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, calm, proud — a neurology centre that trusts its professor.
+   IDEA: the clinic's own Instagram feed come alive — white photo cards on light grey, navy capitals, thin arcs.
+   PICTURE: live cards: a neural network that fires, a vessel where blood flow returns, a running EEG.
+   COLOUR and TYPE: grey #EEF0F3 ground, white cards, navy #233C72, logo sky #4A94C9; Montserrat 800 caps over Inter.
+   LAYOUT: full-width bands, collage grids that tilt a degree, stacking to one column on a phone. */
+:root{color-scheme:light;--bg:#EEF0F3;--card:#fff;--navy:#233C72;--navy2:#1A2E59;--sky:#4A94C9;--ink:#1B2236;--mut:#56607A;--line:#D5DAE3;--red:#C8323C}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,"Arial Black",system-ui,sans-serif;color:var(--navy);margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,48px);line-height:1.05;font-weight:800;text-transform:uppercase}
+h3{font-size:20px;line-height:1.2;font-weight:800;text-transform:uppercase}
+p{margin:0}a{color:var(--navy)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px);position:relative}
+.lead{color:var(--mut);max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font:700 16px/1 Montserrat,system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn.p{background:var(--navy);color:#fff}.btn.p:hover{background:var(--navy2);transform:translateY(-2px)}
+.btn.g{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.card{background:var(--card);border-radius:8px;padding:14px;box-shadow:0 24px 48px -28px rgba(35,60,114,.45),0 2px 6px rgba(35,60,114,.06);position:relative}
+.tl{transform:rotate(-1.2deg)}.tr{transform:rotate(1.1deg)}
+.fig{position:relative;border-radius:4px;overflow:hidden;background:#F6F8FB}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.arc{position:absolute;border:2px solid rgba(74,148,201,.32);border-radius:50%;pointer-events:none}
+.reveal{opacity:0;translate:0 28px;transition:opacity .8s ease,translate .8s ease}.reveal.in{opacity:1;translate:0 0}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(238,240,243,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:46px;width:auto}
+.brand b{display:block;font:700 21px/1 Montserrat,sans-serif;color:var(--navy);letter-spacing:.02em}
+.brand small{display:block;font-size:13px;color:var(--mut);margin-top:3px}
+.nav{display:flex;gap:4px 22px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.nav a{text-decoration:none;padding:12px 0}
+@media(max-width:900px){.top{position:static}.nav{display:none}}
+/* hero */
+.hero{min-height:min(860px,100svh);display:grid;align-items:center;overflow:hidden;padding-top:clamp(32px,5vw,72px)}
+.hero>canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:40px;align-items:center;width:100%}
+.hero h1{font-size:clamp(42px,7.2vw,92px);line-height:.98;font-weight:800;text-transform:uppercase;margin:14px 0 22px}
+.hero h1 span{display:block;color:var(--sky)}
+.kick{font-weight:600;color:var(--mut)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.note{margin-top:18px;font-size:15px;color:var(--mut)}
+.collage{position:relative;min-height:520px}
+.portrait{position:absolute;right:4%;top:0;width:min(330px,78%);transform:rotate(2.4deg)}
+.portrait .fig{aspect-ratio:4/5;display:grid;place-items:center;background:linear-gradient(160deg,#F7F9FC,#E3E9F2)}
+.portrait .fig img{width:42%;opacity:.16}
+.cap{font-size:14px;color:var(--mut);padding:10px 4px 2px}
+.portrait .cap{text-align:right}
+.addr{position:absolute;left:0;bottom:0;width:min(270px,70%);transform:rotate(-3deg);padding:18px 20px}
+.addr h3{font-size:17px}.addr p{font-size:15px;color:var(--mut);margin-top:6px}
+/* treat grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:28px;margin-top:44px;align-items:start}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px}
+.tgrid .card{display:flex;flex-direction:column;justify-content:flex-end;min-height:220px;overflow:hidden}
+.tgrid .card:not(.big)::before{content:"";position:absolute;width:190px;height:190px;right:-70px;top:-80px;border:2px solid rgba(74,148,201,.35);border-radius:50%}
+.big{grid-column:span 2;grid-row:span 2}
+@media(max-width:900px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tgrid{grid-template-columns:minmax(0,1fr)}.big{grid-column:auto;grid-row:auto}.tgrid .card{min-height:0}}
+.card h3{margin:16px 6px 8px}.card p{font-size:16px;color:var(--mut);margin:0 6px 6px}
+.sos{display:flex;gap:14px;align-items:center;margin:12px 6px 4px;padding:12px 14px;border-radius:6px;background:#FBECEE;color:#8E1E27;font-weight:600;font-size:15px}
+.sos b{font:800 22px/1 Montserrat,sans-serif;white-space:nowrap}
+/* diagnostics */
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,4vw,56px);align-items:center;margin-top:44px}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.list li{display:flex;justify-content:space-between;gap:16px;padding:14px 4px;border-bottom:1px solid var(--line)}
+.list li b{font-family:Montserrat,sans-serif;color:var(--navy);font-weight:700}
+.list li span{color:var(--mut);font-size:15px;text-align:right}
+/* school */
+.school{background:#fff}
+.gens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px;margin-top:48px;position:relative}
+.gen .fig{aspect-ratio:4/3;display:grid;place-items:end start;padding:14px;background:linear-gradient(160deg,#F3F5F9,#E1E7F0);color:var(--mut);font-size:14px}
+.yr{font:800 46px/1 Montserrat,sans-serif;color:var(--sky);margin:18px 6px 6px}
+.gen .who{font-size:15px;color:var(--mut);margin:0 6px}
+/* addresses */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:32px;margin-top:44px}
+.two .card{padding:28px}
+.two .card p{margin:10px 0 20px;font-size:16px;color:var(--mut)}
+.tag{display:inline-block;font:700 14px/1 Montserrat,sans-serif;color:#fff;background:var(--sky);padding:8px 12px;border-radius:999px}
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,56px);margin-top:44px;align-items:start}
+.days{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.days button,.slots button{font:600 16px/1 Inter,sans-serif;min-height:48px;border-radius:8px;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:0 16px;white-space:nowrap}
+.days button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:18px 0}
+.slots button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#fff}
+.slots button:disabled{background:#F3F4F7;color:#8A92A6;cursor:not-allowed;text-decoration:line-through}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input{font:16px Inter,sans-serif;min-height:50px;padding:0 14px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.msg{padding:14px 16px;border-radius:8px;background:#EAF3FA;color:var(--navy);font-weight:600;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut)}
+/* doctors */
+.docs .fig{aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(160deg,#F7F9FC,#E3E9F2)}
+.docs .fig img{width:34%;opacity:.15}
+.docs .role{font:700 14px/1.2 Montserrat,sans-serif;color:var(--sky);margin:16px 6px 0}
+.honor{background:#F7F4EC}
+footer{background:var(--navy);color:#DCE3F0}
+footer a{color:#fff}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:32px}
+footer h3{color:#fff;font-size:15px;margin-bottom:10px}
+footer p{font-size:15px}
+.fine{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18);font-size:14px;color:#AFC0DD}
+@media(max-width:860px){.hero .wrap,.split,.book{grid-template-columns:minmax(0,1fr)}.collage{min-height:470px}}
+@media(max-width:600px){body{font-size:16px}.collage{min-height:0;display:grid;gap:16px}.portrait,.addr{position:relative;inset:auto;transform:none}.portrait{width:82%;justify-self:end;transform:rotate(1.5deg)}.addr{width:88%}.tl,.tr{transform:none}}
+.card .fig img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.reveal{opacity:1;translate:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Neyrohelp, на главную"><img src="logo.png" alt=""><span><b>NEYROHELP</b><small>Tibbiyot markazi</small></span></a>
+  <nav class="nav" aria-label="Разделы"><a href="#treat">Что мы лечим</a><a href="#diag">Диагностика</a><a href="#school">Школа</a><a href="#places">Адреса</a><a href="#doctors">Врачи</a></nav>
+  <a class="btn p" href="#book">Записаться</a>
+</div></header>
+
+<section class="band hero" id="top">
+  <canvas id="neural" aria-hidden="true"></canvas>
+  <div class="arc" style="width:min(980px,120vw);aspect-ratio:1;right:-26%;top:-28%"></div>
+  <div class="wrap">
+    <div>
+      <p class="kick">Неврологический центр в Ташкенте</p>
+      <h1>Профессор <span>Эльбек</span> Мирджураев</h1>
+      <p class="lead">Доктор медицинских наук, ученик академика Наби Маджидова. Консультирует взрослых пациентов и руководит лечением в стационаре клиники.</p>
+      <div class="ctas"><a class="btn p" href="#book">Записаться к профессору</a><a class="btn g" href="tel:+998954755959">+998 95 475 59 59</a></div>
+      <p class="note">Приём: ул. Бобура, 22 · запись подтверждает администратор</p>
+    </div>
+    <div class="collage" aria-label="Фото профессора и адрес приёма">
+      <figure class="card portrait" style="margin:0"><div class="fig"><img class="ph" src="prof-desk.jpg" alt="Профессор Эльбек Мирджураев за рабочим столом"></div><figcaption class="cap">Профессор Э. М. Мирджураев</figcaption></figure>
+      <div class="card addr"><h3>Бобура, 22</h3><p>Консультации профессора. Ориентир — Текстильный институт, метро Новза.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="treat"><div class="wrap">
+  <h2 class="reveal">Что мы лечим</h2>
+  <p class="lead reveal" style="margin-top:14px">Нейрореабилитация и лечение заболеваний нервной системы: от первой консультации до восстановления в стационаре.</p>
+  <div class="tgrid">
+    <article class="card big tl reveal">
+      <div class="fig" style="aspect-ratio:16/8"><canvas id="vessel" aria-hidden="true"></canvas></div>
+      <h3>Инсульт</h3>
+      <p>Нарушение кровотока в сосудах мозга. Восстановление после инсульта — главное направление клиники и стационара.</p>
+      <p class="sos" role="note"><b>103</b> При внезапной слабости в руке, перекошенном лице или нарушенной речи сразу вызывайте скорую</p>
+    </article>
+    <article class="card tr reveal"><h3>Последствия черепно-мозговых травм</h3><p>Реабилитация после травм: движения, речь, память, внимание.</p></article>
+    <article class="card tl reveal"><h3>Болезнь Паркинсона</h3><p>Лечение и программы, которые помогают дольше сохранять подвижность.</p></article>
+    <article class="card tr reveal"><h3>Грыжа и боль в спине</h3><p>Диагностика причины боли, физиотерапия и восстановительное лечение.</p></article>
+    <article class="card tl reveal"><h3>Детская неврология</h3><p>Внутричерепное давление, гиперактивность, тревожный сон — приём детского невролога клиники.</p></article>
+    <article class="card tr reveal"><h3>Мигрень и головная боль</h3><p>Поиск причины боли и лечение, которое возвращает привычный ритм жизни.</p></article>
+  </div>
+</div></section>
+
+<section class="band" id="diag" style="padding-top:0"><div class="wrap">
+  <h2 class="reveal">Диагностика и лечение</h2>
+  <div class="split">
+    <figure class="card tl reveal" style="margin:0"><div class="fig" style="aspect-ratio:16/10"><canvas id="eeg" aria-hidden="true"></canvas></div><figcaption class="cap">Электроэнцефалография: запись биоэлектрической активности мозга</figcaption></figure>
+    <ul class="list reveal">
+      <li><b>ЭЭГ</b><span>активность мозга</span></li>
+      <li><b>Эхо-ЭС</b><span>эхоэнцефалоскопия</span></li>
+      <li><b>Допплерография</b><span>сосуды головы и шеи</span></li>
+      <li><b>УЗ-денситометрия</b><span>плотность костей</span></li>
+      <li><b>Физиотерапия</b><span>восстановительное лечение</span></li>
+      <li><b>Гирудотерапия</b><span>лечение пиявками</span></li>
+      <li><b>R-GAIT</b><span>роботизированная тренировка ходьбы</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band school" id="school"><div class="wrap">
+  <div class="arc" style="width:520px;aspect-ratio:1;left:-260px;top:40px"></div>
+  <h2 class="reveal">Школа академика Маджидова</h2>
+  <p class="lead reveal" style="margin-top:14px">Неврология, которая передаётся от учителя к ученику уже третье поколение.</p>
+  <div class="gens">
+    <article class="card gen tl reveal"><div class="fig">Архивное фото — с разрешения семьи</div><p class="yr">1965</p><h3 style="margin:0 6px 8px">Наби Маджидович Маджидов</h3><p class="who">Академик, основатель школы. Защитил докторскую диссертацию и ввёл в неврологию термины «лептоменингит» и «хориоэпендиматит».</p></article>
+    <article class="card gen tr reveal"><div class="fig"><img class="ph" src="prof-office.jpg" alt="Профессор Мирджураев в своём кабинете"></div><p class="yr">1999</p><h3 style="margin:0 6px 8px">Эльбек Миршавкатович Мирджураев</h3><p class="who">Ученик академика. Доктор медицинских наук, заведующий кафедрой нейрореабилитации, директор Neyrohelp.</p></article>
+    <article class="card gen tl reveal"><div class="fig">Портрет — съёмка клиники</div><p class="yr">Сегодня</p><h3 style="margin:0 6px 8px">Жахонгир Элбекович Мирджураев</h3><p class="who">Новое поколение: ассистент и докторант кафедры неврологии, которой заведует Ё. Н. Маджидова, дочь академика.</p></article>
+  </div>
+</div></section>
+
+<section class="band" id="places"><div class="wrap">
+  <h2 class="reveal">Два адреса</h2>
+  <div class="two">
+    <article class="card tl reveal"><span class="tag">Консультации</span><h3 style="margin-top:16px;font-size:24px">ул. Бобура, 22</h3><p>Приём профессора Мирджураева для взрослых. Вы выбираете время, администратор подтверждает запись звонком.</p><a class="btn p" href="#book">Выбрать время</a></article>
+    <article class="card tr reveal"><span class="tag">Стационар</span><h3 style="margin-top:16px;font-size:24px">ул. М. Талибджанова, 20А</h3><p>Лечение по методикам профессора после инсульта, травм и при болезни Паркинсона, консультация ведущего невролога, тренировки ходьбы R-GAIT.</p><a class="btn g" href="https://t.me/Neyr0help">Спросить о госпитализации</a></article>
+  </div>
+</div></section>
+
+<section class="band" id="book" style="background:#fff"><div class="wrap">
+  <h2 class="reveal">Запись к профессору</h2>
+  <div class="book">
+    <div class="reveal">
+      <p class="lead">Свободное время открывает сам профессор. После заявки администратор перезвонит и подтвердит приём, напоминание придёт в Telegram или по SMS.</p>
+      <p class="note">Ниже — пример расписания, чтобы показать, как будет работать запись.</p>
+      <div class="legend" style="margin-top:18px"><span>Синим — выбранное время</span><span>Зачёркнуто — занято</span></div>
+    </div>
+    <div class="card reveal" style="padding:24px">
+      <div class="days" id="days" role="group" aria-label="День приёма"></div>
+      <div class="slots" id="slots" role="group" aria-label="Время приёма"></div>
+      <form id="form">
+        <label>Имя и фамилия<input id="nm" autocomplete="name" required></label>
+        <label>Телефон<input id="ph" type="tel" inputmode="tel" autocomplete="tel" value="+998 " required></label>
+        <button class="btn p" type="submit">Отправить заявку</button>
+        <p class="msg" id="msg" hidden></p>
+      </form>
+    </div>
+  </div>
+</div></section>
+
+<section class="band docs" id="doctors"><div class="wrap">
+  <h2 class="reveal">Врачи и доска почёта</h2>
+  <div class="grid">
+    <article class="card tl reveal"><div class="fig"><img class="ph" src="prof-face.jpg" alt="Профессор Эльбек Мирджураев"></div><p class="role">Невролог · только взрослые</p><h3>Эльбек Миршавкатович Мирджураев</h3><p>Профессор, доктор медицинских наук.</p></article>
+    <article class="card tr reveal"><div class="fig"><img src="logo.png" alt=""></div><p class="role">Офтальмолог</p><h3>Наргиза Миршавкатовна Норматова</h3><p>Доктор медицинских наук, доцент, более 35 лет в клинической офтальмологии.</p></article>
+    <article class="card tl reveal"><div class="fig"><img src="logo.png" alt=""></div><p class="role">Кардиолог</p><h3>Гузальхон Мирджураева</h3><p>Регалии появятся после подтверждения клиникой.</p></article>
+    <article class="card tr honor reveal"><div class="fig"><img src="logo.png" alt=""></div><p class="role">Доска почёта · эндокринолог</p><h3>Нодира Миршавкатовна</h3><p>История и достижения — после подтверждения клиникой.</p></article>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="#top"><img src="logo.png" alt="" style="filter:brightness(0) invert(1)"><span><b style="color:#fff">NEYROHELP</b><small style="color:#AFC0DD">Tibbiyot markazi</small></span></a></div>
+    <div><h3>Запись</h3><p><a href="tel:+998954755959">+998 95 475 59 59</a></p><p><a href="https://t.me/Neyr0help">Telegram: @Neyr0help</a></p></div>
+    <div><h3>Консультации</h3><p>Ташкент, Яккасарайский район, ул. Бобура, 22</p></div>
+    <div><h3>Стационар</h3><p>Ташкент, Яккасарайский район, ул. М. Талибджанова, 20А</p></div>
+  </div>
+  <p class="fine">Номер лицензии и часы работы появятся после подтверждения клиникой.</p>
+</div></footer>
+
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const live = (cv, scene) => {
+  const c = cv.getContext('2d'); let W = 0, H = 0, vis = true, raf = 0; const t0 = performance.now();
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; if (!W || !H) return; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); scene.init(W, H); scene.frame(c, W, H, 0); };
+  const step = t => { raf = 0; scene.frame(c, W, H, (t - t0) / 1000); if (vis && !RM) raf = requestAnimationFrame(step); };
+  const ro = new ResizeObserver(size); ro.observe(cv);
+  const io = new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis && !raf && !RM) raf = requestAnimationFrame(step); }); io.observe(cv);
+  return { get w() { return W; } };
+};
+const ptr = { x: -999, y: -999, on: false };
+const hero = document.getElementById('top'), neuralCv = document.getElementById('neural');
+hero.addEventListener('pointermove', e => { const r = neuralCv.getBoundingClientRect(); ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; ptr.on = true; });
+hero.addEventListener('pointerleave', () => { ptr.on = false; });
+
+live(neuralCv, {
+  n: [], s: [],
+  init(W, H) { const k = Math.round(Math.min(120, Math.max(36, W * H / 9500))); this.n = Array.from({ length: k }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .32, vy: (Math.random() - .5) * .32, r: 1.3 + Math.random() * 2.4 })); this.s = []; },
+  frame(c, W, H) {
+    c.clearRect(0, 0, W, H); const N = this.n, D = Math.min(160, Math.max(110, W / 7));
+    for (const p of N) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; if (ptr.on) { const dx = ptr.x - p.x, dy = ptr.y - p.y, d = Math.hypot(dx, dy); if (d < 170) { p.x += dx * .006; p.y += dy * .006; } } }
+    c.lineWidth = 1;
+    for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) { const a = N[i], b = N[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d < D) { c.strokeStyle = `rgba(35,60,114,${(1 - d / D) * .2})`; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); if (Math.random() < .0012 && this.s.length < 46) this.s.push({ a, b, k: 0, v: .012 + Math.random() * .014 }); } }
+    c.fillStyle = 'rgba(35,60,114,.5)'; for (const p of N) { c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill(); }
+    this.s = this.s.filter(q => { q.k += q.v; if (q.k > 1) return false; const x = q.a.x + (q.b.x - q.a.x) * q.k, y = q.a.y + (q.b.y - q.a.y) * q.k, g = c.createRadialGradient(x, y, 0, x, y, 11); g.addColorStop(0, 'rgba(74,148,201,.95)'); g.addColorStop(1, 'rgba(74,148,201,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, 11, 0, 7); c.fill(); return true; });
+  }
+});
+
+live(document.getElementById('vessel'), {
+  cells: [],
+  init(W, H) { this.cells = Array.from({ length: Math.round(W / 9) }, () => ({ s: Math.random(), v: (Math.random() * 2 - 1) * .75, sp: .0016 + Math.random() * .0012, ph: Math.random() * 6 })); },
+  pt(s, W, H) { const x = -40 + s * (W + 80), y = H * .52 + Math.sin(s * Math.PI * 2.2 + .6) * H * .14; const y2 = H * .52 + Math.sin((s + .001) * Math.PI * 2.2 + .6) * H * .14, x2 = -40 + (s + .001) * (W + 80); const a = Math.atan2(y2 - y, x2 - x); return { x, y, a }; },
+  frame(c, W, H, t) {
+    c.clearRect(0, 0, W, H); const R = H * .2, cyc = t % 10;
+    const L = cyc < 1.6 ? cyc / 1.6 : cyc < 4.4 ? 1 : cyc < 6.2 ? 1 - (cyc - 4.4) / 1.8 : 0, cs = .6;
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    const path = w => { c.lineWidth = w; c.beginPath(); for (let s = 0; s <= 1.0001; s += .01) { const p = this.pt(s, W, H); s ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y); } c.stroke(); };
+    c.strokeStyle = '#EBC3C8'; path(R * 2.3); c.strokeStyle = '#F7E3E5'; path(R * 2.0);
+    for (const q of this.cells) {
+      let sp = q.sp * (1 + (1 - L) * .9); const gap = cs - q.s;
+      if (L > .05 && gap > 0 && gap < .3) sp *= Math.max(.02, 1 - L * (1 - gap / .3));
+      if (L > .85 && gap > 0 && gap < .018) sp = 0;
+      q.s += sp; if (q.s > 1.05) { q.s = -.05; q.v = (Math.random() * 2 - 1) * .75; }
+      const p = this.pt(q.s, W, H), off = q.v * R * .8, x = p.x - Math.sin(p.a) * off, y = p.y + Math.cos(p.a) * off;
+      c.save(); c.translate(x, y); c.rotate(p.a + Math.sin(t * 2 + q.ph) * .4);
+      c.fillStyle = '#C8323C'; c.beginPath(); c.ellipse(0, 0, R * .3, R * .19, 0, 0, 7); c.fill();
+      c.fillStyle = '#A9232D'; c.beginPath(); c.ellipse(0, 0, R * .15, R * .08, 0, 0, 7); c.fill(); c.restore();
+    }
+    if (L > 0) { const p = this.pt(cs, W, H); c.globalAlpha = Math.min(1, L * 1.2); for (let i = 0; i < 9; i++) { const ang = i * .7 + t * .2, rr = R * (.35 + .25 * Math.sin(i * 1.7)) * L; c.fillStyle = i % 2 ? '#7E1F27' : '#9C5A5F'; c.beginPath(); c.arc(p.x + Math.cos(ang) * R * .45 * L, p.y + Math.sin(ang) * R * .6 * L, rr, 0, 7); c.fill(); } c.globalAlpha = 1; }
+    c.fillStyle = '#56607A'; c.font = '600 13px Inter, sans-serif';
+    c.fillText(L > .5 ? 'Тромб перекрывает сосуд' : L > 0 ? 'Кровоток возвращается' : 'Кровоток восстановлен', 14, 22);
+  }
+});
+
+live(document.getElementById('eeg'), {
+  ch: ['Fp1', 'F3', 'C3', 'P3', 'O1', 'T3'],
+  init() {},
+  frame(c, W, H, t) {
+    c.clearRect(0, 0, W, H); const top = 18, rowH = (H - top - 10) / this.ch.length, x0 = 46;
+    c.strokeStyle = '#E3E8F0'; c.lineWidth = 1;
+    for (let x = x0; x < W; x += 28) { c.beginPath(); c.moveTo(x, top - 6); c.lineTo(x, H - 6); c.stroke(); }
+    const burst = (t % 6) > 4.2 && (t % 6) < 5.2;
+    this.ch.forEach((name, i) => {
+      const yc = top + rowH * (i + .5); c.fillStyle = '#56607A'; c.font = '600 12px Inter, sans-serif'; c.fillText(name, 8, yc + 4);
+      c.strokeStyle = i % 2 ? '#4A94C9' : '#233C72'; c.lineWidth = 1.4; c.beginPath();
+      for (let x = x0; x <= W; x += 2) { const u = (x - x0) / 46 + t * 3.2 + i * 1.9; let v = Math.sin(u * 2.1) * .42 + Math.sin(u * 5.3 + i) * .22 + Math.sin(u * 11.7 + i * 2) * .1 + Math.sin(u * .7) * .2; if (burst && x > W * .55 && x < W * .8) v += Math.sin(u * 16) * .55; const y = yc + v * rowH * .42; x === x0 ? c.moveTo(x, y) : c.lineTo(x, y); }
+      c.stroke();
+    });
+  }
+});
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const fmt = d => d.toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'short' });
+const today = new Date(); const days = [];
+for (let i = 1; days.length < 5; i++) { const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i); if (d.getDay() !== 0) days.push(d); }
+const times = ['09:30', '10:00', '10:30', '11:00', '11:30', '14:00', '14:30', '15:00', '15:30'];
+const busy = (di, ti) => ((di * 7 + ti * 3) % 5) === 0;
+let dSel = 0, tSel = null;
+const dBox = document.getElementById('days'), sBox = document.getElementById('slots');
+const draw = () => {
+  dBox.innerHTML = days.map((d, i) => `<button type="button" data-d="${i}" aria-pressed="${i === dSel}">${fmt(d)}</button>`).join('');
+  sBox.innerHTML = times.map((t, i) => `<button type="button" data-t="${i}" ${busy(dSel, i) ? 'disabled aria-label="' + t + ', занято"' : ''} aria-pressed="${i === tSel}">${t}</button>`).join('');
+};
+dBox.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; dSel = +b.dataset.d; tSel = null; draw(); });
+sBox.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; tSel = +b.dataset.t; draw(); });
+draw();
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault(); const m = document.getElementById('msg'); m.hidden = false;
+  if (tSel === null) { m.textContent = 'Сначала выберите свободное время.'; return; }
+  const nm = document.getElementById('nm').value.trim();
+  m.textContent = `${nm || 'Пациент'}, вы выбрали ${fmt(days[dSel])}, ${times[tSel]}. Это демонстрация: заявка никуда не отправлена. В рабочей версии её получит администратор и перезвонит.`;
+});
+}
+</script>
+</body>
+</html>
