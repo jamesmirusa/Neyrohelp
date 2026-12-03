@@ -147,12 +147,39 @@ footer p{font-size:15px}
 .tree .src{font-size:13.5px;color:var(--mut);margin:26px 0 0}
 .tree .src a{color:var(--navy)}
 @media(max-width:600px){.tb{padding-left:14px}.tb>li{padding-left:18px}.tb>li::after{width:18px}.tb .tb{padding-left:14px}.tn{padding:12px 14px;gap:12px}.tn img{width:48px;height:48px}.tn.root img{width:60px;height:60px}.chain .tn+.tn::before{left:14px}}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,max-content));gap:14px clamp(14px,4vw,44px);list-style:none;margin:34px 0 0;padding:0}
+.stats b{display:block;font:800 clamp(21px,5.6vw,30px)/1 Montserrat,sans-serif;color:var(--navy);white-space:nowrap}
+.stats span{display:block;font-size:13.5px;color:var(--mut);margin-top:5px;max-width:20ch}
+.legacy{margin:72px auto 0;max-width:900px}
+.legacy h3{font-size:24px;margin:0 0 18px}
+.legacy h4{font:700 17px Montserrat,sans-serif;color:var(--navy);text-transform:uppercase;margin:36px 0 12px}
+.legacy blockquote{margin:0 0 24px;padding:24px 28px;background:var(--navy);color:#fff;border-radius:8px;font:600 clamp(18px,2.4vw,24px)/1.35 Montserrat,sans-serif}
+.legacy cite{display:block;margin-top:12px;font:400 14px Inter,sans-serif;color:#CFDBF0;font-style:normal}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
+.fact{background:#fff;border-radius:8px;padding:20px;box-shadow:0 14px 30px -22px rgba(35,60,114,.5),0 1px 4px rgba(35,60,114,.07)}
+.fact b{display:block;font:800 30px/1 Montserrat,sans-serif;color:var(--sky);margin-bottom:10px}
+.fact p{margin:0;font-size:14.5px;line-height:1.5;color:var(--mut)}
+.books{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.books li{padding:12px 16px;background:#fff;border-radius:8px;box-shadow:inset 4px 0 0 var(--sky),0 1px 4px rgba(35,60,114,.07);font-size:15px;color:var(--ink)}
+.books li span{color:var(--mut)}
+.legacy .src{font-size:13.5px;color:var(--mut);margin:22px 0 0}.legacy .src a{color:var(--navy)}
+
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:28px;margin-top:44px}
+.svc .card{padding:28px}
+.svc .num{font:800 46px/1 Montserrat,sans-serif;color:var(--sky)}
+.svc h3{font-size:22px;margin:14px 0 10px}
+.svc p{color:var(--mut);margin:0 0 14px}
+.svc ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.svc li{padding-left:18px;position:relative;font-size:15px}
+.svc li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--sky)}
+.svc .where{display:block;margin-top:16px;font:600 13.5px Montserrat,sans-serif;color:var(--navy)}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#top" aria-label="Neyrohelp, на главную"><img src="logo.png" alt=""><span><b>NEYROHELP</b><small>Tibbiyot markazi</small></span></a>
-  <nav class="nav" aria-label="Разделы"><a href="#treat">Что мы лечим</a><a href="#diag">Диагностика</a><a href="#school">Школа</a><a href="#places">Адреса</a><a href="#doctors">Врачи</a></nav>
+  <nav class="nav" aria-label="Разделы"><a href="#treat">Что мы лечим</a><a href="#care">Лечение</a><a href="#school">Школа</a><a href="#places">Адреса</a><a href="#doctors">Врачи</a></nav>
   <a class="btn p" href="#book">Записаться</a>
 </div></header>
 
@@ -167,6 +194,7 @@ footer p{font-size:15px}
       <h1>Профессор <span>Эльбек</span> Мирджураев</h1>
       <p class="lead">Доктор медицинских наук, ученик академика Наби Маджидова. Консультирует взрослых пациентов и руководит лечением в стационаре клиники.</p>
       <div class="ctas"><a class="btn p" href="#book">Записаться к профессору</a><a class="btn g" href="tel:+998954755959">+998 95 475 59 59</a></div>
+      <ul class="stats"><li><b>40 лет</b><span>профессор Мирджураев в неврологии</span></li><li><b>100 000+</b><span>пациентов приняла клиника</span></li><li><b>12</b><span>врачей-специалистов</span></li></ul>
       <p class="note">Приём: ул. Бобура, 22 · запись подтверждает администратор</p>
     </div>
     <div class="collage" aria-label="Фото профессора и адрес приёма">
@@ -210,13 +238,23 @@ footer p{font-size:15px}
   </div>
 </div></section>
 
+<section class="band" id="care" style="padding-top:0"><div class="wrap">
+  <h2 class="reveal">Путь лечения</h2>
+  <p class="lead reveal" style="margin-top:14px">От обследования до восстановления — в одной клинике, под наблюдением одной команды врачей.</p>
+  <div class="svc">
+    <article class="card tl reveal"><div class="num">01</div><h3>Обследование</h3><p>Врач назначает только те исследования, которые нужны для диагноза, и сам объясняет результат.</p><ul><li>ЭЭГ и Эхо-ЭС</li><li>Допплерография сосудов головы и шеи</li><li>УЗ-денситометрия</li></ul><span class="where">Бобура, 22 и Талибджанова, 20А</span></article>
+    <article class="card tr reveal"><div class="num">02</div><h3>Курс терапии</h3><p>Курс подбирает врач под диагноз и состояние. Его можно пройти амбулаторно или в стационаре.</p><ul><li>Физиотерапия</li><li>Гирудотерапия</li><li>Роботизированная тренировка ходьбы R-GAIT</li></ul><span class="where">Талибджанова, 20А</span></article>
+    <article class="card tl reveal"><div class="num">03</div><h3>Стационар на 5–10 дней</h3><p>Лечение по методикам профессора в комфортных палатах, с ежедневным наблюдением врачей.</p><ul><li>После инсульта и травм</li><li>При болезни Паркинсона</li><li>При боли в спине и грыжах</li></ul><span class="where">Талибджанова, 20А</span></article>
+  </div>
+</div></section>
+
 <section class="band school" id="school"><video class="vid" data-src="https://d8j0ntlcm91z4.cloudfront.net/user_3MPYsBxy35g98A9KfyZ7EZi1O4K/hf_20261203_104118_0bf25285-7cfa-42c2-ab3b-e0a7cddaa5c1.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><div class="wrap">
   <div class="arc" style="width:520px;aspect-ratio:1;left:-260px;top:40px"></div>
   <h2 class="reveal">Школа академика Маджидова</h2>
   <p class="lead reveal" style="margin-top:14px">Неврология, которая передаётся от учителя к ученику уже третье поколение.</p>
   <div class="gens">
     <article class="card gen tl reveal"><div class="fig"><img class="ph" src="majidov.jpg" alt="Академик Наби Маджидович Маджидов"></div><p class="yr">1965</p><h3 style="margin:0 6px 8px">Академик Наби Маджидович Маджидов</h3><p class="who">Академик Академии наук Узбекистана, основатель школы. Более 30 лет возглавлял кафедру неврологии в Ташкенте, подготовил более 50 кандидатов и докторов наук. Ввёл в неврологию термины «лептоменингит» и «хориоэпендиматит».</p></article>
-    <article class="card gen tr reveal"><div class="fig"><img class="ph" src="prof-office.jpg" alt="Профессор Мирджураев в своём кабинете"></div><p class="yr">1999</p><h3 style="margin:0 6px 8px">Профессор Эльбек Миршавкатович Мирджураев</h3><p class="who">Ученик академика. Доктор медицинских наук, заведующий кафедрой нейрореабилитации, директор Neyrohelp.</p></article>
+    <article class="card gen tr reveal"><div class="fig"><img class="ph" src="prof-office.jpg" alt="Профессор Мирджураев в своём кабинете"></div><p class="yr">1999</p><h3 style="margin:0 6px 8px">Профессор Эльбек Миршавкатович Мирджураев</h3><p class="who">Ученик академиков Н. М. Маджидова и А. Р. Рахимджанова. Доктор медицинских наук с 1999 года, заведует кафедрой нейрореабилитации, директор Neyrohelp. Член Всемирной и Европейской организаций по борьбе с инсультом, почётный член Бразильской академии неврологии.</p></article>
     <article class="card gen tl reveal"><div class="fig"><img class="ph" src="jakhongir.jpg" alt="Джахонгир Мирджураев на рабочем месте"></div><p class="yr">Сегодня</p><h3 style="margin:0 6px 8px">Джахонгир Эльбекович Мирджураев</h3><p class="who">Новое поколение: ассистент и докторант кафедры неврологии, которой заведует Ё. Н. Маджидова, дочь академика.</p></article>
   </div>
   <div class="tree">
@@ -228,7 +266,7 @@ footer p{font-size:15px}
       <div class="tn root reveal"><img src="majidov-face.jpg" alt="Академик Наби Маджидович Маджидов"><div><b>Академик Наби Маджидович Маджидов</b><span>1928–2010. Заведовал кафедрой в 1963–1985 и 1987–1999 годах. Подготовил более 50 кандидатов и докторов наук.</span></div></div>
     </div>
     <ul class="tb">
-      <li class="reveal"><div class="tn key"><img src="prof-face.jpg" alt="Профессор Эльбек Мирджураев"><div><b>Профессор Эльбек Миршавкатович Мирджураев</b><span>Заведует кафедрой нейрореабилитации, директор Neyrohelp.</span></div></div>
+      <li class="reveal"><div class="tn key"><img src="prof-face.jpg" alt="Профессор Эльбек Мирджураев"><div><b>Профессор Эльбек Миршавкатович Мирджураев</b><span>Ученик двух академиков: Н. М. Маджидова и А. Р. Рахимджанова. Заведует кафедрой нейрореабилитации, директор Neyrohelp.</span></div></div>
         <ul class="tb"><li><div class="tn key"><img src="jakhongir-face.jpg" alt="Джахонгир Мирджураев"><div><b>Джахонгир Эльбекович Мирджураев</b><span>Новое поколение династии. Ассистент и докторант кафедры, которой заведует Ё. Н. Маджидова.</span></div></div></li></ul>
       </li>
       <li class="reveal"><div class="tn"><div><b>Профессор Ё. Н. Маджидова</b><span>Дочь академика. Заведует кафедрой неврологии Ташкентского педиатрического медицинского института, главный редактор журнала «Неврология».</span></div></div></li>
@@ -240,6 +278,29 @@ footer p{font-size:15px}
       <li class="reveal"><div class="tn"><div><b>Профессор И. А. Киличев</b><span>Невролог, ученик академика.</span></div></div></li>
     </ul>
     <p class="src reveal">Источники: <a href="https://neuro.tma.uz/about-us/history" rel="noopener">история кафедры неврологии Ташкентской медицинской академии</a>, <a href="https://zamin.uz/uz/jamiyat/82116-zarifboj-ibodullaev-akademik-nabi-mazhidov-nevrologija-fani-iftihori.html" rel="noopener">интервью профессора З. Р. Ибодуллаева</a>, данные клиники. Древо дополняется.</p>
+  </div>
+  <div class="legacy">
+    <h3 class="reveal">Наследие академика</h3>
+    <blockquote class="reveal">«Я могу поставить Наби Маджидова в один ряд с Шарко, Джексоном и Альцгеймером».<cite>Профессор З. Р. Ибодуллаев, 2020</cite></blockquote>
+    <div class="facts">
+      <div class="fact reveal"><b>37 лет</b><p>В этом возрасте, в 1965 году, защитил докторскую диссертацию. Через год стал профессором.</p></div>
+      <div class="fact reveal"><b>1972</b><p>На съезде неврологов в Ташкенте предложил термин «лептоменингит» вместо «арахноидит». Ввёл в науку термин «хориоэпендиматит».</p></div>
+      <div class="fact reveal"><b>500+</b><p>Научных статей, 26 монографий, 4 учебника и 48 пособий. Автор первого учебника неврологии для студентов медицинских институтов.</p></div>
+      <div class="fact reveal"><b>40 лет</b><p>Почти столько возглавлял научное общество невропатологов Узбекистана. Основал журнал «Неврология».</p></div>
+      <div class="fact reveal"><b>3 звания</b><p>Заслуженный деятель науки Узбекистана (1978), академик Евразийской академии медицинских наук (1994), академик Академии наук Узбекистана (2000).</p></div>
+      <div class="fact reveal"><b>Учитель</b><p>Пригласил в Ташкент основателя нейропсихологии А. Р. Лурию. Студент, который проходил его «большой опрос», освобождался от экзамена.</p></div>
+    </div>
+    <h4 class="reveal">Книги</h4>
+    <ul class="books">
+      <li class="reveal">«Клиника и диагностика хронического фиброзирующего лептоменингита (арахноидита) задней черепной ямки»</li>
+      <li class="reveal">«Доинсультные цереброваскулярные заболевания» <span>· с В. Д. Трошиным, 1985</span></li>
+      <li class="reveal">«Поясничный остеохондроз и его неврологические синдромы» <span>· с М. А. Фарбером, 1985</span></li>
+      <li class="reveal">«Невропатии тройничного нерва» <span>· 1991</span></li>
+      <li class="reveal">«Профилактическая неврология» <span>· три тома, 1993–1998</span></li>
+      <li class="reveal">«Центральная нервная система при беременности»</li>
+      <li class="reveal">«Сотрясение головного мозга лёгкой степени»</li>
+    </ul>
+    <p class="src reveal">Источники: <a href="https://uz.wikipedia.org/wiki/Nabi_Majidov" rel="noopener">Национальная энциклопедия Узбекистана</a>, <a href="https://neuro.tma.uz/about-us/history" rel="noopener">история кафедры</a>, <a href="https://www.livelib.ru/author/410122-nabi-madzhidov" rel="noopener">каталог LiveLib</a>.</p>
   </div>
 </div></section>
 
@@ -275,9 +336,9 @@ footer p{font-size:15px}
 <section class="band docs" id="doctors"><div class="wrap">
   <h2 class="reveal">Врачи и доска почёта</h2>
   <div class="grid">
-    <article class="card tl reveal"><div class="fig"><img class="ph" src="prof-face.jpg" alt="Профессор Эльбек Мирджураев"></div><p class="role">Невролог · только взрослые · Бобура, 22</p><h3>Профессор Эльбек Миршавкатович Мирджураев</h3><p>Доктор медицинских наук, ученик академика Н. М. Маджидова.</p></article>
+    <article class="card tl reveal"><div class="fig"><img class="ph" src="prof-face.jpg" alt="Профессор Эльбек Мирджураев"></div><p class="role">Невролог · только взрослые · Бобура, 22</p><h3>Профессор Эльбек Миршавкатович Мирджураев</h3><p>Доктор медицинских наук, ученик академика Н. М. Маджидова. Член Всемирной и Европейской организаций по борьбе с инсультом.</p></article>
     <article class="card tr reveal"><div class="fig"><img src="logo.png" alt=""></div><p class="role">Офтальмолог · Талибджанова, 20А</p><h3>Наргиза Миршавкатовна Норматова</h3><p>Доктор медицинских наук, доцент, более 35 лет в клинической офтальмологии.</p></article>
-    <article class="card tl reveal"><div class="fig"><img class="ph" src="guzalkhan.jpg" alt="Гузальхан Набиевна Мирджураева"></div><p class="role">Кардиолог · Талибджанова, 20А</p><h3>Гузальхан Набиевна Мирджураева</h3><p>Регалии появятся после подтверждения клиникой.</p></article>
+    <article class="card tl reveal"><div class="fig"><img class="ph" src="guzalkhan.jpg" alt="Гузальхан Набиевна Мирджураева"></div><p class="role">Кардиолог · Талибджанова, 20А</p><h3>Гузальхан Набиевна Мирджураева</h3><p>Дочь академика Н. М. Маджидова.</p></article>
     <article class="card tr honor reveal"><div class="fig"><img src="logo.png" alt=""></div><p class="role">Доска почёта · эндокринолог</p><h3>Нодира Миршавкатовна</h3><p>История и достижения — после подтверждения клиникой.</p></article>
   </div>
 </div></section>
