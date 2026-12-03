@@ -116,6 +116,14 @@ footer p{font-size:15px}
 @media(max-width:860px){.hero .wrap,.split,.book{grid-template-columns:minmax(0,1fr)}.collage{min-height:470px}}
 @media(max-width:600px){body{font-size:16px}.collage{min-height:0;display:grid;gap:16px}.portrait,.addr{position:relative;inset:auto;transform:none}.portrait{width:82%;justify-self:end;transform:rotate(1.5deg)}.addr{width:88%}.tl,.tr{transform:none}}
 .card .fig img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;opacity:1}
+.vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.vid.on{opacity:1}
+.hero .vid.on{opacity:.62}
+.hero>canvas{transition:opacity 1.4s}.hero.has-vid>canvas{opacity:.38}
+.wash{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(238,240,243,.94) 0%,rgba(238,240,243,.8) 42%,rgba(238,240,243,.2) 100%)}
+.school{overflow:hidden}.school>.vid.on{opacity:.2}
+.cardfig{aspect-ratio:16/9;margin:-2px 0 4px}
+@media(max-width:860px){.wash{background:linear-gradient(180deg,rgba(238,240,243,.92),rgba(238,240,243,.78))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.reveal{opacity:1;translate:none}}
 </style>
 </head>
@@ -127,6 +135,8 @@ footer p{font-size:15px}
 </div></header>
 
 <section class="band hero" id="top">
+  <video class="vid" data-src="https://d8j0ntlcm91z4.cloudfront.net/user_3MPYsBxy35g98A9KfyZ7EZi1O4K/hf_20261203_104117_6b520f3c-7cc1-42d1-b68a-26192923dd92.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="wash"></div>
   <canvas id="neural" aria-hidden="true"></canvas>
   <div class="arc" style="width:min(980px,120vw);aspect-ratio:1;right:-26%;top:-28%"></div>
   <div class="wrap">
@@ -149,14 +159,14 @@ footer p{font-size:15px}
   <p class="lead reveal" style="margin-top:14px">Нейрореабилитация и лечение заболеваний нервной системы: от первой консультации до восстановления в стационаре.</p>
   <div class="tgrid">
     <article class="card big tl reveal">
-      <div class="fig" style="aspect-ratio:16/8"><canvas id="vessel" aria-hidden="true"></canvas></div>
+      <div class="fig" style="aspect-ratio:16/8"><canvas id="vessel" aria-hidden="true"></canvas><video class="vid" data-src="https://d8j0ntlcm91z4.cloudfront.net/user_3MPYsBxy35g98A9KfyZ7EZi1O4K/hf_20261203_104119_e17e620a-892a-4d66-ad41-695bc2ee7e18.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
       <h3>Инсульт</h3>
       <p>Нарушение кровотока в сосудах мозга. Восстановление после инсульта — главное направление клиники и стационара.</p>
       <p class="sos" role="note"><b>103</b> При внезапной слабости в руке, перекошенном лице или нарушенной речи сразу вызывайте скорую</p>
     </article>
     <article class="card tr reveal"><h3>Последствия черепно-мозговых травм</h3><p>Реабилитация после травм: движения, речь, память, внимание.</p></article>
     <article class="card tl reveal"><h3>Болезнь Паркинсона</h3><p>Лечение и программы, которые помогают дольше сохранять подвижность.</p></article>
-    <article class="card tr reveal"><h3>Грыжа и боль в спине</h3><p>Диагностика причины боли, физиотерапия и восстановительное лечение.</p></article>
+    <article class="card tr reveal"><div class="fig cardfig"><video class="vid" data-src="https://d8j0ntlcm91z4.cloudfront.net/user_3MPYsBxy35g98A9KfyZ7EZi1O4K/hf_20261203_104120_57b74a17-ca43-4898-a7be-6ef00b879a03.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div><h3>Грыжа и боль в спине</h3><p>Диагностика причины боли, физиотерапия и восстановительное лечение.</p></article>
     <article class="card tl reveal"><h3>Детская неврология</h3><p>Внутричерепное давление, гиперактивность, тревожный сон — приём детского невролога клиники.</p></article>
     <article class="card tr reveal"><h3>Мигрень и головная боль</h3><p>Поиск причины боли и лечение, которое возвращает привычный ритм жизни.</p></article>
   </div>
@@ -165,7 +175,7 @@ footer p{font-size:15px}
 <section class="band" id="diag" style="padding-top:0"><div class="wrap">
   <h2 class="reveal">Диагностика и лечение</h2>
   <div class="split">
-    <figure class="card tl reveal" style="margin:0"><div class="fig" style="aspect-ratio:16/10"><canvas id="eeg" aria-hidden="true"></canvas></div><figcaption class="cap">Электроэнцефалография: запись биоэлектрической активности мозга</figcaption></figure>
+    <figure class="card tl reveal" style="margin:0"><div class="fig" style="aspect-ratio:16/10"><canvas id="eeg" aria-hidden="true"></canvas><video class="vid" data-src="https://d8j0ntlcm91z4.cloudfront.net/user_3MPYsBxy35g98A9KfyZ7EZi1O4K/hf_20261203_104118_67a46bb5-b84b-43b6-b7c4-1febb537f32d.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div><figcaption class="cap">Электроэнцефалография: запись биоэлектрической активности мозга</figcaption></figure>
     <ul class="list reveal">
       <li><b>ЭЭГ</b><span>активность мозга</span></li>
       <li><b>Эхо-ЭС</b><span>эхоэнцефалоскопия</span></li>
@@ -178,7 +188,7 @@ footer p{font-size:15px}
   </div>
 </div></section>
 
-<section class="band school" id="school"><div class="wrap">
+<section class="band school" id="school"><video class="vid" data-src="https://d8j0ntlcm91z4.cloudfront.net/user_3MPYsBxy35g98A9KfyZ7EZi1O4K/hf_20261203_104118_0bf25285-7cfa-42c2-ab3b-e0a7cddaa5c1.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><div class="wrap">
   <div class="arc" style="width:520px;aspect-ratio:1;left:-260px;top:40px"></div>
   <h2 class="reveal">Школа академика Маджидова</h2>
   <p class="lead reveal" style="margin-top:14px">Неврология, которая передаётся от учителя к ученику уже третье поколение.</p>
@@ -193,7 +203,7 @@ footer p{font-size:15px}
   <h2 class="reveal">Два адреса</h2>
   <div class="two">
     <article class="card tl reveal"><span class="tag">Консультации</span><h3 style="margin-top:16px;font-size:24px">ул. Бобура, 22</h3><p>Приём профессора Мирджураева для взрослых. Вы выбираете время, администратор подтверждает запись звонком.</p><a class="btn p" href="#book">Выбрать время</a></article>
-    <article class="card tr reveal"><span class="tag">Стационар</span><h3 style="margin-top:16px;font-size:24px">ул. М. Талибджанова, 20А</h3><p>Лечение по методикам профессора после инсульта, травм и при болезни Паркинсона, консультация ведущего невролога, тренировки ходьбы R-GAIT.</p><a class="btn g" href="https://t.me/Neyr0help">Спросить о госпитализации</a></article>
+    <article class="card tr reveal"><div class="fig cardfig" style="margin-bottom:18px"><video class="vid" data-src="https://d8j0ntlcm91z4.cloudfront.net/user_3MPYsBxy35g98A9KfyZ7EZi1O4K/hf_20261203_104119_63cd04ff-0faf-49f2-a353-7fe1ca55ab28.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div><span class="tag">Стационар</span><h3 style="margin-top:16px;font-size:24px">ул. М. Талибджанова, 20А</h3><p>Лечение по методикам профессора после инсульта, травм и при болезни Паркинсона, консультация ведущего невролога, тренировки ходьбы R-GAIT.</p><a class="btn g" href="https://t.me/Neyr0help">Спросить о госпитализации</a></article>
   </div>
 </div></section>
 
@@ -310,6 +320,17 @@ live(document.getElementById('eeg'), {
   }
 });
 
+const vids = [...document.querySelectorAll('video[data-src]')];
+if (!RM && !(navigator.connection && navigator.connection.saveData)) {
+  const vo = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) {
+      if (!v.getAttribute('src')) { v.addEventListener('loadeddata', () => { v.classList.add('on'); const h = v.closest('.hero'); if (h) h.classList.add('has-vid'); }, { once: true }); v.src = v.dataset.src; }
+      const pr = v.play(); if (pr) pr.catch(() => {});
+    } else v.pause();
+  }), { rootMargin: '250px' });
+  vids.forEach(v => vo.observe(v));
+}
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
